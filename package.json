@@ -1,0 +1,28 @@
+{
+	"name": "mdcodeworks-form-builder",
+	"version": "3.0.0",
+	"private": true,
+	"description": "MD Codeworks - Form Builder: multi-step WordPress form builder with date, time and calendar fields, conditional logic, entries and Elementor widgets.",
+	"license": "GPL-2.0-or-later",
+	"author": "merckdelmoro",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"make-pot": "wp i18n make-pot . languages/mdcodeworks-form-builder.pot --slug=mdcodeworks-form-builder --domain=mdcodeworks-form-builder --exclude=node_modules,tools,vendor,wporg-assets",
+		"plugin-zip": "npm run build && node tools/plugin-zip.mjs",
+		"assets": "node tools/render-assets.mjs"
+	},
+	"devDependencies": {
+		"@wordpress/components": "^45.2.1",
+		"@wordpress/element": "^10.4.1",
+		"@wordpress/i18n": "^7.4.1",
+		"@wordpress/scripts": "^38.0.1",
+		"adm-zip": "^0.6.1",
+		"puppeteer-core": "^26.3.0"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}

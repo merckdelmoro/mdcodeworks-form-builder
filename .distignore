@@ -1,0 +1,19 @@
+# Left out of the plugin zip when it is built with `wp dist-archive`.
+# src/, the build configuration and tools/plugin-zip.mjs ship with the plugin, so build/ can be regenerated.
+# (`npm run plugin-zip` uses tools/plugin-zip.mjs, which lists what goes in instead.)
+.git
+.github
+.gitignore
+.distignore
+.wordpress-org
+node_modules
+dist
+docs
+tools/render-assets.mjs
+tools/asset-src
+HANDOFF.md
+*.zip
+*.log
+*.map
+.DS_Store
+Thumbs.db
