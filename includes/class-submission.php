@@ -60,17 +60,17 @@ class Submission {
 	 */
 	public static function submit() {
 		if ( ! check_ajax_referer( 'mdcwfb_submit', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Your session has expired. Please reload the page and try again.', 'mdcodeworks-form-builder' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Your session has expired. Please reload the page and try again.', 'md-codeworks-form-builder' ) ), 403 );
 		}
 
 		$form_id = isset( $_POST['formId'] ) ? absint( $_POST['formId'] ) : 0;
 		if ( ! $form_id || CPT::POST_TYPE !== get_post_type( $form_id ) || 'publish' !== get_post_status( $form_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'This form is not available.', 'mdcodeworks-form-builder' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'This form is not available.', 'md-codeworks-form-builder' ) ), 400 );
 		}
 
 		// Honeypot: real visitors never fill this hidden field.
 		if ( ! empty( $_POST['mdcwfb_hp'] ) ) {
-			wp_send_json_success( array( 'message' => __( 'Thank you.', 'mdcodeworks-form-builder' ) ) );
+			wp_send_json_success( array( 'message' => __( 'Thank you.', 'md-codeworks-form-builder' ) ) );
 		}
 
 		$config   = CPT::get_config( $form_id );
@@ -79,7 +79,7 @@ class Submission {
 		if ( ! empty( $settings['enableRecaptcha'] ) && Settings::recaptcha_ready() ) {
 			$token = isset( $_POST['recaptcha'] ) ? sanitize_text_field( wp_unslash( $_POST['recaptcha'] ) ) : '';
 			if ( ! self::verify_recaptcha( $token, Settings::recaptcha_keys()['secret'] ) ) {
-				wp_send_json_error( array( 'message' => __( 'Please confirm that you are not a robot.', 'mdcodeworks-form-builder' ) ), 403 );
+				wp_send_json_error( array( 'message' => __( 'Please confirm that you are not a robot.', 'md-codeworks-form-builder' ) ), 403 );
 			}
 		}
 
@@ -122,7 +122,7 @@ class Submission {
 							continue;
 						}
 						/* translators: 1: repeater label, 2: row number, 3: sub-field label. */
-						$sub_label = sprintf( __( '%1$s (row %2$d): %3$s', 'mdcodeworks-form-builder' ), $label, $row_index + 1, $sub['label'] ? $sub['label'] : $sub['name'] );
+						$sub_label = sprintf( __( '%1$s (row %2$d): %3$s', 'md-codeworks-form-builder' ), $label, $row_index + 1, $sub['label'] ? $sub['label'] : $sub['name'] );
 						$message   = Fields::validate_value( $sub, $row[ $sub['name'] ] ?? '', $sub_label );
 						if ( $message && ! isset( $errors[ $field['name'] ] ) ) {
 							$errors[ $field['name'] ] = $message;
@@ -135,7 +135,7 @@ class Submission {
 		if ( $errors ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'Please correct the highlighted fields.', 'mdcodeworks-form-builder' ),
+					'message' => __( 'Please correct the highlighted fields.', 'md-codeworks-form-builder' ),
 					'errors'  => $errors,
 				),
 				422
@@ -146,7 +146,7 @@ class Submission {
 		if ( $file_errors ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'Please correct the highlighted fields.', 'mdcodeworks-form-builder' ),
+					'message' => __( 'Please correct the highlighted fields.', 'md-codeworks-form-builder' ),
 					'errors'  => $file_errors,
 				),
 				422
@@ -178,12 +178,12 @@ class Submission {
 		do_action( 'mdcwfb_after_submission', $entry_id, $form_id, $values );
 
 		if ( ! $entry_id && ! $sent ) {
-			wp_send_json_error( array( 'message' => __( 'Sorry, your message could not be sent. Please try again later.', 'mdcodeworks-form-builder' ) ), 500 );
+			wp_send_json_error( array( 'message' => __( 'Sorry, your message could not be sent. Please try again later.', 'md-codeworks-form-builder' ) ), 500 );
 		}
 
 		wp_send_json_success(
 			array(
-				'message' => $settings['successMessage'] ? $settings['successMessage'] : __( 'Thank you. Your message has been sent.', 'mdcodeworks-form-builder' ),
+				'message' => $settings['successMessage'] ? $settings['successMessage'] : __( 'Thank you. Your message has been sent.', 'md-codeworks-form-builder' ),
 			)
 		);
 	}
@@ -202,11 +202,11 @@ class Submission {
 	private static function send_email( $form_id, $config, $values, $records, $paths, $entry_id ) {
 		$settings = $config['settings'];
 		$to       = $settings['emailTo'] ? $settings['emailTo'] : get_option( 'admin_email' );
-		$subject  = $settings['emailSubject'] ? $settings['emailSubject'] : __( 'New form submission', 'mdcodeworks-form-builder' );
+		$subject  = $settings['emailSubject'] ? $settings['emailSubject'] : __( 'New form submission', 'md-codeworks-form-builder' );
 		$reply_to = '';
 
 		/* translators: %s: form title. */
-		$lines = array( sprintf( __( 'Form: %s', 'mdcodeworks-form-builder' ), get_the_title( $form_id ) ), '' );
+		$lines = array( sprintf( __( 'Form: %s', 'md-codeworks-form-builder' ), get_the_title( $form_id ) ), '' );
 		foreach ( $config['steps'] as $step ) {
 			$step_lines = array();
 			foreach ( $step['fields'] as $field ) {
@@ -229,14 +229,14 @@ class Submission {
 			}
 		}
 		if ( $records ) {
-			$lines[] = '--- ' . __( 'Files', 'mdcodeworks-form-builder' ) . ' ---';
+			$lines[] = '--- ' . __( 'Files', 'md-codeworks-form-builder' ) . ' ---';
 			foreach ( $records as $record ) {
 				$lines[] = $record['name'];
 			}
 			$lines[] = '';
 		}
 		if ( $entry_id ) {
-			$lines[] = __( 'View this entry:', 'mdcodeworks-form-builder' ) . ' ' . Entries::url(
+			$lines[] = __( 'View this entry:', 'md-codeworks-form-builder' ) . ' ' . Entries::url(
 				array(
 					'view'     => 'entry',
 					'entry_id' => $entry_id,

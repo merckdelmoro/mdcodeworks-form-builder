@@ -114,7 +114,7 @@ class Uploads {
 			if ( empty( $uploaded ) ) {
 				if ( ! empty( $field['required'] ) ) {
 					/* translators: %s: field label. */
-					$errors[ $name ] = sprintf( __( '%s is required.', 'mdcodeworks-form-builder' ), $label );
+					$errors[ $name ] = sprintf( __( '%s is required.', 'md-codeworks-form-builder' ), $label );
 				}
 				continue;
 			}
@@ -124,20 +124,20 @@ class Uploads {
 
 			if ( count( $uploaded ) > $max ) {
 				/* translators: 1: field label, 2: maximum number of files. */
-				$errors[ $name ] = sprintf( _n( '%1$s accepts at most %2$d file.', '%1$s accepts at most %2$d files.', $max, 'mdcodeworks-form-builder' ), $label, $max );
+				$errors[ $name ] = sprintf( _n( '%1$s accepts at most %2$d file.', '%1$s accepts at most %2$d files.', $max, 'md-codeworks-form-builder' ), $label, $max );
 				continue;
 			}
 
 			foreach ( $uploaded as $file ) {
 				if ( UPLOAD_ERR_OK !== (int) $file['error'] ) {
 					/* translators: %s: field label. */
-					$errors[ $name ] = sprintf( __( 'A file for %s could not be uploaded.', 'mdcodeworks-form-builder' ), $label );
+					$errors[ $name ] = sprintf( __( 'A file for %s could not be uploaded.', 'md-codeworks-form-builder' ), $label );
 					continue;
 				}
 				$ext = strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) );
 				if ( $allowed && ! in_array( $ext, $allowed, true ) ) {
 					/* translators: 1: file name, 2: allowed file extensions. */
-					$errors[ $name ] = sprintf( __( '%1$s is not an allowed file type. Allowed: %2$s.', 'mdcodeworks-form-builder' ), sanitize_file_name( $file['name'] ), implode( ', ', $allowed ) );
+					$errors[ $name ] = sprintf( __( '%1$s is not an allowed file type. Allowed: %2$s.', 'md-codeworks-form-builder' ), sanitize_file_name( $file['name'] ), implode( ', ', $allowed ) );
 					continue;
 				}
 
@@ -155,7 +155,7 @@ class Uploads {
 				remove_filter( 'upload_dir', array( __CLASS__, 'filter_upload_dir' ) );
 
 				if ( empty( $result['file'] ) ) {
-					$errors[ $name ] = isset( $result['error'] ) ? sanitize_text_field( $result['error'] ) : __( 'The file could not be saved.', 'mdcodeworks-form-builder' );
+					$errors[ $name ] = isset( $result['error'] ) ? sanitize_text_field( $result['error'] ) : __( 'The file could not be saved.', 'md-codeworks-form-builder' );
 					continue;
 				}
 				$paths[]   = $result['file'];
@@ -264,13 +264,13 @@ class Uploads {
 		$index    = isset( $_GET['file'] ) ? absint( $_GET['file'] ) : 0;
 		check_admin_referer( 'mdcwfb_download_' . $entry_id );
 		if ( ! current_user_can( Entries::capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to download this file.', 'mdcodeworks-form-builder' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to download this file.', 'md-codeworks-form-builder' ), 403 );
 		}
 		$entry = Entries::get( $entry_id );
 		$files = $entry ? json_decode( (string) $entry->files, true ) : array();
 		$path  = is_array( $files ) && isset( $files[ $index ] ) && is_array( $files[ $index ] ) ? self::path_of( $files[ $index ] ) : '';
 		if ( ! $path ) {
-			wp_die( esc_html__( 'File not found.', 'mdcodeworks-form-builder' ), 404 );
+			wp_die( esc_html__( 'File not found.', 'md-codeworks-form-builder' ), 404 );
 		}
 		$name = sanitize_file_name( $files[ $index ]['name'] ?? basename( $path ) );
 		$type = wp_check_filetype( $path );

@@ -2,7 +2,7 @@
 Contributors: merckdelmoro
 Donate link: https://paypal.me/MDelMoro
 Tags: form builder, contact form, booking form, calendar, elementor
-Requires at least: 6.5
+Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 3.0.0
@@ -57,20 +57,20 @@ MD Codeworks - Form Builder is a visual form builder for contact, quote, booking
 * A hidden honeypot field on every form.
 * Optional Google reCAPTCHA v2: enter your keys once in **MD Forms › Settings**, then turn it on for the forms that need it (see "External services").
 * Visitors' IP addresses are **not** stored unless you turn this on in **MD Forms › Settings**.
-* Uploaded files are stored in a protected folder under random names, and only administrators can download them.
+* Uploaded files are stored in a protected folder with a random prefix in each file name, and only administrators can download them from the entry. They are also attached to the notification email unless you turn off "Attach uploaded files" for the form.
 
 == External services ==
 
 This plugin can connect to **Google reCAPTCHA** to tell people from bots. It is off by default. It is used only after you enter your own keys in **MD Forms › Settings**, and only on forms where you turn on "Use Google reCAPTCHA v2".
 
 * When a visitor opens such a form, their browser loads the reCAPTCHA script from `https://www.google.com/recaptcha/api.js`. Google receives the visitor's IP address, browser data and their interaction with the reCAPTCHA widget.
-* When the form is sent, your server sends the reCAPTCHA response token, your secret key and nothing else to `https://www.google.com/recaptcha/api/siteverify` to check it.
+* When the form is sent, your server sends the reCAPTCHA response token and your secret key to `https://www.google.com/recaptcha/api/siteverify` to check it. The visitor's answers are not sent. As with any request WordPress makes, Google also sees your server's IP address and your site's address.
 
 The service is provided by Google: [Terms of Service](https://policies.google.com/terms), [Privacy Policy](https://policies.google.com/privacy), [reCAPTCHA](https://developers.google.com/recaptcha). No other external service is used.
 
 == Installation ==
 
-1. Install the plugin from **Plugins › Add New**, or upload the `mdcodeworks-form-builder` folder to `/wp-content/plugins/`.
+1. Install the plugin from **Plugins › Add New**, or upload the `md-codeworks-form-builder` folder to `/wp-content/plugins/`.
 2. Activate it. The plugin creates its entries table on activation.
 3. Go to **MD Forms › Add New Form**, add fields from the palette, and set the email under the **Settings** tab.
 4. Click **Publish**.
@@ -104,7 +104,7 @@ The plugin sends email with WordPress' `wp_mail()`. Many hosts need an SMTP plug
 
 = Where are uploaded files stored? Are they public? =
 
-In `wp-content/uploads/mdcwfb-private/`, under random file names, with an `.htaccess` file that blocks direct access on Apache. On Nginx, add a rule that denies access to that folder. Administrators download files from the entry screen.
+In `wp-content/uploads/mdcwfb-private/`, with a random prefix in each file name and an `.htaccess` file that blocks direct access on Apache. On Nginx, add a rule that denies access to that folder. Administrators download files from the entry screen.
 
 = Can I change the colours? =
 
@@ -127,7 +127,7 @@ Administrators (`manage_options`). Developers can change the capability with the
 
 = I used "Merck React Form Builder for Elementor" before. =
 
-That is this plugin's earlier name. On activation, forms and entries saved by it are imported once, and the old `[merck_form]` shortcode keeps working on those sites. Uploaded files stay where they were and can still be downloaded from the entries.
+That is this plugin's earlier name. On activation, its forms are converted to this plugin's forms and its entries are copied, once. The converted forms no longer appear in the old plugin, so back up your database first and deactivate the old plugin afterwards. The old `[merck_form]` shortcode then keeps working on those sites. Uploaded files stay where they were and can still be downloaded from the entries.
 
 = What happens to my data when I delete the plugin? =
 
@@ -166,14 +166,14 @@ MD Codeworks - Form Builder is free. If it saves you time, you can [buy me a cof
 == Changelog ==
 
 = 3.0.0 =
-* New name: MD Codeworks - Form Builder (slug and text domain `mdcodeworks-form-builder`).
+* New name: MD Codeworks - Form Builder (slug and text domain `md-codeworks-form-builder`).
 * New: Date, Time and Calendar fields with date limits, weekends, blocked dates and time slots.
 * New: redesigned builder with a field palette, Build, Settings and Preview tabs, duplicate, half-width fields and help text.
 * New: redesigned form with step indicator, choice cards, drag-and-drop uploads, success screen and an accessible popup.
 * New: redesigned Entries screens with search, pagination, unread markers, CSV export and file downloads.
 * New: Settings page (store IP addresses, Google reCAPTCHA keys shared by all forms, delete data on uninstall), honeypot, Reply-To header, several recipients.
 * Security: the reCAPTCHA secret key and recipient address are no longer printed in the page; uploads are stored privately; all values are validated on the server by field type.
-* Forms and entries from the previous name are imported automatically. reCAPTCHA keys saved on a form are moved to MD Forms › Settings.
+* Forms and entries from the previous name are imported automatically (forms are converted, entries are copied). reCAPTCHA keys saved on a form are moved to MD Forms › Settings.
 
 == Upgrade Notice ==
 

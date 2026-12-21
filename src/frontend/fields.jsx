@@ -160,7 +160,7 @@ export function Calendar( { field, id, value, onChange, invalid } ) {
 					disabled={ !! prevDisabled }
 					aria-label={ __(
 						'Previous month',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 				>
 					<Icon name="chevronLeft" />
@@ -175,7 +175,7 @@ export function Calendar( { field, id, value, onChange, invalid } ) {
 					disabled={ !! nextDisabled }
 					aria-label={ __(
 						'Next month',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 				>
 					<Icon name="chevronRight" />
@@ -256,7 +256,7 @@ export function Calendar( { field, id, value, onChange, invalid } ) {
 				<span>
 					{ value
 						? formatDate( value, locale, { dateStyle: 'full' } )
-						: __( 'No date selected', 'mdcodeworks-form-builder' ) }
+						: __( 'No date selected', 'md-codeworks-form-builder' ) }
 				</span>
 				{ value && ! field.required && (
 					<button
@@ -264,7 +264,7 @@ export function Calendar( { field, id, value, onChange, invalid } ) {
 						className="mdcwfb-link"
 						onClick={ () => onChange( '' ) }
 					>
-						{ __( 'Clear', 'mdcodeworks-form-builder' ) }
+						{ __( 'Clear', 'md-codeworks-form-builder' ) }
 					</button>
 				) }
 			</div>
@@ -332,9 +332,9 @@ function FileInput( { field, id, value, onChange, aria } ) {
 				</span>
 				<span className="mdcwfb-dropzone__text">
 					<strong>
-						{ __( 'Choose a file', 'mdcodeworks-form-builder' ) }
+						{ __( 'Choose a file', 'md-codeworks-form-builder' ) }
 					</strong>{ ' ' }
-					{ __( 'or drag it here', 'mdcodeworks-form-builder' ) }
+					{ __( 'or drag it here', 'md-codeworks-form-builder' ) }
 				</span>
 				<span className="mdcwfb-dropzone__hint">
 					{ types.length ? types.join( ', ' ).toUpperCase() : '' }
@@ -346,7 +346,7 @@ function FileInput( { field, id, value, onChange, aria } ) {
 									'up to %d file',
 									'up to %d files',
 									max,
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								),
 								max
 							)
@@ -393,7 +393,7 @@ function FileInput( { field, id, value, onChange, aria } ) {
 								aria-label={ sprintf(
 									__(
 										'Remove %s',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									),
 									file.name
 								) }
@@ -452,7 +452,7 @@ export function Input( { field, id, value, onChange, invalid, describe } ) {
 							{ field.placeholder ||
 								__(
 									'Select an option',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 						</option>
 						{ options.map( ( option ) => (
@@ -553,7 +553,7 @@ export function Input( { field, id, value, onChange, invalid, describe } ) {
 								{ field.placeholder ||
 									__(
 										'Select a time',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									) }
 							</option>
 							{ timeSlots( field ).map( ( slot ) => (
@@ -641,7 +641,7 @@ function Repeater( { field, id, value, values, onChange } ) {
 						{ /* translators: %d: row number. */ }
 						<span className="mdcwfb-repeater__badge">
 							{ sprintf(
-								__( '#%d', 'mdcodeworks-form-builder' ),
+								__( '#%d', 'md-codeworks-form-builder' ),
 								index + 1
 							) }
 						</span>
@@ -658,7 +658,7 @@ function Repeater( { field, id, value, values, onChange } ) {
 								aria-label={ sprintf(
 									__(
 										'Remove row %d',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									),
 									index + 1
 								) }
@@ -690,7 +690,7 @@ function Repeater( { field, id, value, values, onChange } ) {
 				onClick={ () => onChange( [ ...rows, {} ] ) }
 			>
 				<Icon name="plus" />
-				{ __( 'Add another', 'mdcodeworks-form-builder' ) }
+				{ __( 'Add another', 'md-codeworks-form-builder' ) }
 			</button>
 		</div>
 	);

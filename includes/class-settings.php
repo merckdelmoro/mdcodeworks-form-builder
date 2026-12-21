@@ -87,7 +87,7 @@ class Settings {
 	 * Adds the page.
 	 */
 	public static function admin_menu() {
-		add_submenu_page( 'edit.php?post_type=' . CPT::POST_TYPE, __( 'Form Builder Settings', 'mdcodeworks-form-builder' ), __( 'Settings', 'mdcodeworks-form-builder' ), 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'edit.php?post_type=' . CPT::POST_TYPE, __( 'Form Builder Settings', 'md-codeworks-form-builder' ), __( 'Settings', 'md-codeworks-form-builder' ), 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
 	}
 
 	/**
@@ -137,17 +137,17 @@ class Settings {
 		}
 		$rows = array(
 			'store_ip'    => array(
-				__( 'Visitor details', 'mdcodeworks-form-builder' ),
-				__( 'Save the visitor\'s IP address and browser with each entry', 'mdcodeworks-form-builder' ),
-				__( 'Off by default for privacy. Useful to trace spam.', 'mdcodeworks-form-builder' ),
+				__( 'Visitor details', 'md-codeworks-form-builder' ),
+				__( 'Save the visitor\'s IP address and browser with each entry', 'md-codeworks-form-builder' ),
+				__( 'Off by default for privacy. Useful to trace spam.', 'md-codeworks-form-builder' ),
 			),
 			'remove_data' => array(
-				__( 'Uninstall', 'mdcodeworks-form-builder' ),
-				__( 'Delete all forms, entries and uploaded files when the plugin is deleted', 'mdcodeworks-form-builder' ),
-				__( 'Leave this off to keep your data if you reinstall the plugin later.', 'mdcodeworks-form-builder' ),
+				__( 'Uninstall', 'md-codeworks-form-builder' ),
+				__( 'Delete all forms, entries and uploaded files when the plugin is deleted', 'md-codeworks-form-builder' ),
+				__( 'Leave this off to keep your data if you reinstall the plugin later.', 'md-codeworks-form-builder' ),
 			),
 		);
-		echo '<div class="wrap mdcwfb-wrap"><div class="mdcwfb-page-header"><div><h1 class="mdcwfb-title">' . esc_html__( 'Settings', 'mdcodeworks-form-builder' ) . '</h1></div></div><hr class="wp-header-end">';
+		echo '<div class="wrap mdcwfb-wrap"><div class="mdcwfb-page-header"><div><h1 class="mdcwfb-title">' . esc_html__( 'Settings', 'md-codeworks-form-builder' ) . '</h1></div></div><hr class="wp-header-end">';
 		settings_errors();
 		echo '<form method="post" action="options.php" class="mdcwfb-card mdcwfb-settings">';
 		settings_fields( 'mdcwfb_settings' );
@@ -170,24 +170,24 @@ class Settings {
 		$has_secret = '' !== $keys['secret'];
 		$name       = self::OPTION;
 
-		echo '<div class="mdcwfb-setting"><div class="mdcwfb-setting-label">' . esc_html__( 'Google reCAPTCHA v2', 'mdcodeworks-form-builder' ) . '</div><div class="mdcwfb-setting-fields">';
-		echo '<p class="description">' . esc_html__( 'Every form has a hidden honeypot field. For more protection, enter the keys of a reCAPTCHA v2 "I\'m not a robot" checkbox here, then turn on "Use Google reCAPTCHA v2" in the Settings tab of each form that should use it.', 'mdcodeworks-form-builder' ) . ' <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Get keys from Google', 'mdcodeworks-form-builder' ) . '</a></p>';
+		echo '<div class="mdcwfb-setting"><div class="mdcwfb-setting-label">' . esc_html__( 'Google reCAPTCHA v2', 'md-codeworks-form-builder' ) . '</div><div class="mdcwfb-setting-fields">';
+		echo '<p class="description">' . esc_html__( 'Every form has a hidden honeypot field. For more protection, enter the keys of a reCAPTCHA v2 "I\'m not a robot" checkbox here, then turn on "Use Google reCAPTCHA v2" in the Settings tab of each form that should use it.', 'md-codeworks-form-builder' ) . ' <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Get keys from Google', 'md-codeworks-form-builder' ) . '</a></p>';
 
-		echo '<p><label for="mdcwfb-recaptcha-site" class="mdcwfb-field-label">' . esc_html__( 'Site key', 'mdcodeworks-form-builder' ) . '</label>';
+		echo '<p><label for="mdcwfb-recaptcha-site" class="mdcwfb-field-label">' . esc_html__( 'Site key', 'md-codeworks-form-builder' ) . '</label>';
 		echo '<input type="text" id="mdcwfb-recaptcha-site" class="regular-text code" autocomplete="off" spellcheck="false" name="' . esc_attr( $name . '[recaptcha_site_key]' ) . '" value="' . esc_attr( $keys['site'] ) . '"></p>';
 
-		echo '<p><label for="mdcwfb-recaptcha-secret" class="mdcwfb-field-label">' . esc_html__( 'Secret key', 'mdcodeworks-form-builder' ) . '</label>';
-		echo '<input type="password" id="mdcwfb-recaptcha-secret" class="regular-text" autocomplete="new-password" spellcheck="false" name="' . esc_attr( $name . '[recaptcha_secret_key]' ) . '" value="" placeholder="' . esc_attr( $has_secret ? __( 'Saved. Leave empty to keep it.', 'mdcodeworks-form-builder' ) : '' ) . '"></p>';
-		echo '<p class="description">' . esc_html__( 'The secret key stays on the server and is never shown again or sent to visitors.', 'mdcodeworks-form-builder' ) . '</p>';
+		echo '<p><label for="mdcwfb-recaptcha-secret" class="mdcwfb-field-label">' . esc_html__( 'Secret key', 'md-codeworks-form-builder' ) . '</label>';
+		echo '<input type="password" id="mdcwfb-recaptcha-secret" class="regular-text" autocomplete="new-password" spellcheck="false" name="' . esc_attr( $name . '[recaptcha_secret_key]' ) . '" value="" placeholder="' . esc_attr( $has_secret ? __( 'Saved. Leave empty to keep it.', 'md-codeworks-form-builder' ) : '' ) . '"></p>';
+		echo '<p class="description">' . esc_html__( 'The secret key stays on the server and is never shown again or sent to visitors.', 'md-codeworks-form-builder' ) . '</p>';
 
 		if ( $has_secret ) {
-			echo '<p><label class="mdcwfb-toggle"><input type="checkbox" name="' . esc_attr( $name . '[recaptcha_clear_secret]' ) . '" value="1"> <span>' . esc_html__( 'Remove the saved secret key', 'mdcodeworks-form-builder' ) . '</span></label></p>';
+			echo '<p><label class="mdcwfb-toggle"><input type="checkbox" name="' . esc_attr( $name . '[recaptcha_clear_secret]' ) . '" value="1"> <span>' . esc_html__( 'Remove the saved secret key', 'md-codeworks-form-builder' ) . '</span></label></p>';
 		}
 
 		if ( self::recaptcha_ready() ) {
-			echo '<p class="mdcwfb-status is-ok">' . esc_html__( 'Keys saved. reCAPTCHA is available to your forms.', 'mdcodeworks-form-builder' ) . '</p>';
+			echo '<p class="mdcwfb-status is-ok">' . esc_html__( 'Keys saved. reCAPTCHA is available to your forms.', 'md-codeworks-form-builder' ) . '</p>';
 		} else {
-			echo '<p class="mdcwfb-status is-warning">' . esc_html__( 'Both keys are needed. Until then, reCAPTCHA stays off on every form.', 'mdcodeworks-form-builder' ) . '</p>';
+			echo '<p class="mdcwfb-status is-warning">' . esc_html__( 'Both keys are needed. Until then, reCAPTCHA stays off on every form.', 'md-codeworks-form-builder' ) . '</p>';
 		}
 		echo '</div></div>';
 	}

@@ -3,7 +3,7 @@
  * Runs when the plugin is deleted from the Plugins screen.
  *
  * Data is removed only when "Delete all forms, entries and uploaded files when the plugin is
- * deleted" is on (Forms › Settings). On multisite, each site follows its own setting.
+ * deleted" is on (MD Forms › Settings). On multisite, each site follows its own setting.
  *
  * @package MDCodeworks_Form_Builder
  */
@@ -38,10 +38,11 @@ function mdcwfb_uninstall_site() {
 		return;
 	}
 
+	// Every status by name: 'any' would leave out forms in the Trash.
 	$form_ids = get_posts(
 		array(
 			'post_type'      => 'mdcwfb_form',
-			'post_status'    => 'any',
+			'post_status'    => array_values( get_post_stati() ),
 			'posts_per_page' => -1,
 			'fields'         => 'ids',
 		)

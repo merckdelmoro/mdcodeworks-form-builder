@@ -65,10 +65,10 @@ export function Segmented( { label, value, options, onChange } ) {
  */
 function DateRule( { label, value, onChange } ) {
 	const presets = [
-		{ value: '', label: __( 'Any', 'mdcodeworks-form-builder' ) },
-		{ value: 'today', label: __( 'Today', 'mdcodeworks-form-builder' ) },
-		{ value: '+1', label: __( 'Tomorrow', 'mdcodeworks-form-builder' ) },
-		{ value: '+30', label: __( 'In 30 days', 'mdcodeworks-form-builder' ) },
+		{ value: '', label: __( 'Any', 'md-codeworks-form-builder' ) },
+		{ value: 'today', label: __( 'Today', 'md-codeworks-form-builder' ) },
+		{ value: '+1', label: __( 'Tomorrow', 'md-codeworks-form-builder' ) },
+		{ value: '+30', label: __( 'In 30 days', 'md-codeworks-form-builder' ) },
 	];
 	const resolved = resolveDateRule( value );
 	return (
@@ -78,7 +78,7 @@ function DateRule( { label, value, onChange } ) {
 				__next40pxDefaultSize
 				label={ label }
 				value={ value || '' }
-				placeholder={ __( 'Any date', 'mdcodeworks-form-builder' ) }
+				placeholder={ __( 'Any date', 'md-codeworks-form-builder' ) }
 				onChange={ ( next ) => onChange( next.trim() ) }
 				help={
 					resolved
@@ -86,13 +86,17 @@ function DateRule( { label, value, onChange } ) {
 							sprintf(
 								__(
 									'Currently %s',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								),
 								formatDate( resolved )
 							)
-						: __(
-								'today, +7 (days from today), or a date like 2027–03–31',
-								'mdcodeworks-form-builder'
+						: sprintf(
+								/* translators: %s: an example date such as 2027-03-31. */
+								__(
+									'today, +7 (days from today), or a date like %s',
+									'md-codeworks-form-builder'
+								),
+								'2027-03-31'
 							)
 				}
 			/>
@@ -134,7 +138,7 @@ function Conditions( { field, sources, onChange } ) {
 			<p className="mdcwfb-muted">
 				{ __(
 					'Add another field first: conditions compare this field with other fields.',
-					'mdcodeworks-form-builder'
+					'md-codeworks-form-builder'
 				) }
 			</p>
 		);
@@ -146,11 +150,11 @@ function Conditions( { field, sources, onChange } ) {
 				{ conditions.length
 					? __(
 							'Show this field only when all of these are true:',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						)
 					: __(
 							'This field is always shown.',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						) }
 			</p>
 			{ conditions.map( ( condition, index ) => {
@@ -165,7 +169,7 @@ function Conditions( { field, sources, onChange } ) {
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Field', 'mdcodeworks-form-builder' ) }
+							label={ __( 'Field', 'md-codeworks-form-builder' ) }
 							hideLabelFromVision
 							value={ condition.field }
 							options={ [
@@ -173,7 +177,7 @@ function Conditions( { field, sources, onChange } ) {
 									value: '',
 									label: __(
 										'Choose a field',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									),
 								},
 								...sources.map( ( s ) => ( {
@@ -188,7 +192,7 @@ function Conditions( { field, sources, onChange } ) {
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Rule', 'mdcodeworks-form-builder' ) }
+							label={ __( 'Rule', 'md-codeworks-form-builder' ) }
 							hideLabelFromVision
 							value={ condition.operator }
 							options={ OPERATORS }
@@ -205,7 +209,7 @@ function Conditions( { field, sources, onChange } ) {
 								__next40pxDefaultSize
 								label={ __(
 									'Value',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 								hideLabelFromVision
 								value={ condition.value }
@@ -225,7 +229,7 @@ function Conditions( { field, sources, onChange } ) {
 								__next40pxDefaultSize
 								label={ __(
 									'Value',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 								hideLabelFromVision
 								disabled={ ! needsValue }
@@ -233,7 +237,7 @@ function Conditions( { field, sources, onChange } ) {
 									needsValue
 										? __(
 												'Value',
-												'mdcodeworks-form-builder'
+												'md-codeworks-form-builder'
 											)
 										: ''
 								}
@@ -247,7 +251,7 @@ function Conditions( { field, sources, onChange } ) {
 							icon="no-alt"
 							label={ __(
 								'Remove condition',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							isDestructive
 							onClick={ () =>
@@ -277,7 +281,7 @@ function Conditions( { field, sources, onChange } ) {
 					} )
 				}
 			>
-				{ __( 'Add condition', 'mdcodeworks-form-builder' ) }
+				{ __( 'Add condition', 'md-codeworks-form-builder' ) }
 			</Button>
 		</div>
 	);
@@ -333,7 +337,7 @@ function SubFields( { field, onChange } ) {
 							icon="arrow-up-alt2"
 							label={ __(
 								'Move up',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							disabled={ index === 0 }
 							onClick={ () =>
@@ -347,7 +351,7 @@ function SubFields( { field, onChange } ) {
 							icon="arrow-down-alt2"
 							label={ __(
 								'Move down',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							disabled={ index === subs.length - 1 }
 							onClick={ () =>
@@ -360,7 +364,7 @@ function SubFields( { field, onChange } ) {
 							size="small"
 							icon="trash"
 							isDestructive
-							label={ __( 'Delete', 'mdcodeworks-form-builder' ) }
+							label={ __( 'Delete', 'md-codeworks-form-builder' ) }
 							onClick={ () =>
 								onChange( {
 									subFields: subs.filter(
@@ -392,14 +396,14 @@ function SubFields( { field, onChange } ) {
 			<SelectControl
 				__nextHasNoMarginBottom
 				__next40pxDefaultSize
-				label={ __( 'Add a sub-field', 'mdcodeworks-form-builder' ) }
+				label={ __( 'Add a sub-field', 'md-codeworks-form-builder' ) }
 				value=""
 				options={ [
 					{
 						value: '',
 						label: __(
 							'Choose a type…',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						),
 					},
 					...subTypes.map( ( [ value, t ] ) => ( {
@@ -461,27 +465,27 @@ export function FieldEditor( {
 		'repeater',
 	].includes( type );
 	const optionsTab = {
-		select: __( 'Options', 'mdcodeworks-form-builder' ),
-		radio: __( 'Options', 'mdcodeworks-form-builder' ),
-		checkbox: __( 'Options', 'mdcodeworks-form-builder' ),
-		date: __( 'Dates', 'mdcodeworks-form-builder' ),
-		calendar: __( 'Dates', 'mdcodeworks-form-builder' ),
-		time: __( 'Times', 'mdcodeworks-form-builder' ),
-		file: __( 'Files', 'mdcodeworks-form-builder' ),
-		repeater: __( 'Sub-fields', 'mdcodeworks-form-builder' ),
+		select: __( 'Options', 'md-codeworks-form-builder' ),
+		radio: __( 'Options', 'md-codeworks-form-builder' ),
+		checkbox: __( 'Options', 'md-codeworks-form-builder' ),
+		date: __( 'Dates', 'md-codeworks-form-builder' ),
+		calendar: __( 'Dates', 'md-codeworks-form-builder' ),
+		time: __( 'Times', 'md-codeworks-form-builder' ),
+		file: __( 'Files', 'md-codeworks-form-builder' ),
+		repeater: __( 'Sub-fields', 'md-codeworks-form-builder' ),
 	}[ type ];
 	const tabs = [
-		{ id: 'general', label: __( 'General', 'mdcodeworks-form-builder' ) },
+		{ id: 'general', label: __( 'General', 'md-codeworks-form-builder' ) },
 		optionsTab && { id: 'options', label: optionsTab },
 		{
 			id: 'logic',
 			label: field.conditions?.length
 				? sprintf(
 						'%1$s (%2$d)',
-						__( 'Logic', 'mdcodeworks-form-builder' ),
+						__( 'Logic', 'md-codeworks-form-builder' ),
 						field.conditions.length
 					)
-				: __( 'Logic', 'mdcodeworks-form-builder' ),
+				: __( 'Logic', 'md-codeworks-form-builder' ),
 		},
 	].filter( Boolean );
 	const activeTab = tabs.some( ( t ) => t.id === tab ) ? tab : 'general';
@@ -528,14 +532,14 @@ export function FieldEditor( {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Label', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Label', 'md-codeworks-form-builder' ) }
 						value={ field.label }
 						onChange={ setLabel }
 					/>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Type', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Type', 'md-codeworks-form-builder' ) }
 						value={ type }
 						options={ types.map( ( [ value, t ] ) => ( {
 							value,
@@ -571,7 +575,7 @@ export function FieldEditor( {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Field name', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Field name', 'md-codeworks-form-builder' ) }
 						value={ field.name }
 						onChange={ ( name ) =>
 							onChange( { name: slugify( name ) } )
@@ -580,11 +584,11 @@ export function FieldEditor( {
 							duplicate
 								? __(
 										'Another field already uses this name. It will get a number added when you save.',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									)
 								: __(
 										'Used in entries and conditions.',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									)
 						}
 						className={ duplicate ? 'has-warning' : '' }
@@ -595,7 +599,7 @@ export function FieldEditor( {
 							__next40pxDefaultSize
 							label={ __(
 								'Placeholder',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							value={ field.placeholder }
 							onChange={ ( placeholder ) =>
@@ -611,7 +615,7 @@ export function FieldEditor( {
 							__next40pxDefaultSize
 							label={ __(
 								'Help text',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							value={ field.description }
 							onChange={ ( description ) =>
@@ -619,27 +623,27 @@ export function FieldEditor( {
 							}
 							placeholder={ __(
 								'Shown under the label',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						/>
 					</div>
 					{ ! [ 'calendar', 'repeater' ].includes( type ) && (
 						<Segmented
-							label={ __( 'Width', 'mdcodeworks-form-builder' ) }
+							label={ __( 'Width', 'md-codeworks-form-builder' ) }
 							value={ field.width === 'half' ? 'half' : 'full' }
 							options={ [
 								{
 									value: 'full',
 									label: __(
 										'Full',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									),
 								},
 								{
 									value: 'half',
 									label: __(
 										'Half',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									),
 								},
 							] }
@@ -651,7 +655,7 @@ export function FieldEditor( {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Required',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							checked={ !! field.required }
 							onChange={ ( required ) =>
@@ -662,7 +666,7 @@ export function FieldEditor( {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Hide label',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							checked={ !! field.hideLabel }
 							onChange={ ( hideLabel ) =>
@@ -676,10 +680,10 @@ export function FieldEditor( {
 			{ activeTab === 'options' && CHOICE_TYPES.includes( type ) && (
 				<TextareaControl
 					__nextHasNoMarginBottom
-					label={ __( 'Options', 'mdcodeworks-form-builder' ) }
+					label={ __( 'Options', 'md-codeworks-form-builder' ) }
 					help={ __(
 						'One option per line.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 					rows={ 6 }
 					value={ ( field.options || [] ).join( '\n' ) }
@@ -702,7 +706,7 @@ export function FieldEditor( {
 						<DateRule
 							label={ __(
 								'Earliest date',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							value={ field.minDate }
 							onChange={ ( minDate ) => onChange( { minDate } ) }
@@ -710,7 +714,7 @@ export function FieldEditor( {
 						<DateRule
 							label={ __(
 								'Latest date',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							value={ field.maxDate }
 							onChange={ ( maxDate ) => onChange( { maxDate } ) }
@@ -720,7 +724,7 @@ export function FieldEditor( {
 								__nextHasNoMarginBottom
 								label={ __(
 									'Block weekends (Saturday and Sunday)',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 								checked={ !! field.disableWeekends }
 								onChange={ ( disableWeekends ) =>
@@ -733,11 +737,11 @@ export function FieldEditor( {
 								__nextHasNoMarginBottom
 								label={ __(
 									'Blocked dates',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 								help={ __(
 									'One date per line, as YYYY-MM-DD (for example holidays or fully booked days).',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 								rows={ 3 }
 								value={ ( field.disabledDates || [] ).join(
@@ -769,7 +773,7 @@ export function FieldEditor( {
 							<p className="mdcwfb-muted mdcwfb-span-2">
 								{ __(
 									"Tip: browsers' date pickers cannot grey out weekends. Visitors get a message instead. Use the Calendar field to show blocked days.",
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 							</p>
 						) }
@@ -784,7 +788,7 @@ export function FieldEditor( {
 						type="time"
 						label={ __(
 							'Earliest time',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						) }
 						value={ field.minTime }
 						onChange={ ( minTime ) => onChange( { minTime } ) }
@@ -795,7 +799,7 @@ export function FieldEditor( {
 						type="time"
 						label={ __(
 							'Latest time',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						) }
 						value={ field.maxTime }
 						onChange={ ( maxTime ) => onChange( { maxTime } ) }
@@ -803,14 +807,14 @@ export function FieldEditor( {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Interval', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Interval', 'md-codeworks-form-builder' ) }
 						value={ String( field.timeStep || 30 ) }
 						options={ [
 							{
 								value: '1',
 								label: __(
 									'Free entry (any minute)',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								),
 							},
 							/* translators: %d: number of minutes. */
@@ -819,7 +823,7 @@ export function FieldEditor( {
 								label: sprintf(
 									__(
 										'Every %d minutes',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									),
 									m
 								),
@@ -832,17 +836,17 @@ export function FieldEditor( {
 							Number( field.timeStep ) >= 5
 								? __(
 										'Visitors pick from a list of time slots.',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									)
 								: __(
 										"Visitors type a time or use the browser's picker.",
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									)
 						}
 					/>
 					<div className="mdcwfb-time-preview">
 						<span className="mdcwfb-control-label">
-							{ __( 'Available', 'mdcodeworks-form-builder' ) }
+							{ __( 'Available', 'md-codeworks-form-builder' ) }
 						</span>
 						<span>
 							{ formatTime( field.minTime || '00:00' ) } –{ ' ' }
@@ -859,7 +863,7 @@ export function FieldEditor( {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Allow several files',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							checked={ !! field.multiple }
 							onChange={ ( multiple ) =>
@@ -876,7 +880,7 @@ export function FieldEditor( {
 							max={ 20 }
 							label={ __(
 								'Maximum files',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							value={ field.maxFiles }
 							onChange={ ( value ) =>
@@ -897,7 +901,7 @@ export function FieldEditor( {
 						__next40pxDefaultSize
 						label={ __(
 							'Allowed file types',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						) }
 						value={ field.allowedTypes }
 						onChange={ ( allowedTypes ) =>
@@ -905,7 +909,7 @@ export function FieldEditor( {
 						}
 						help={ __(
 							'Extensions separated by commas. Only types WordPress allows are kept.',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						) }
 					/>
 					<p className="mdcwfb-muted mdcwfb-span-2">
@@ -915,7 +919,7 @@ export function FieldEditor( {
 						/>{ ' ' }
 						{ __(
 							'Files are stored privately and can only be downloaded by administrators from the entry screen.',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						) }
 					</p>
 				</div>

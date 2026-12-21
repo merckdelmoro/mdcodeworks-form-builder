@@ -114,7 +114,7 @@ final class Plugin {
 				'locale'      => str_replace( '_', '-', determine_locale() ),
 			)
 		);
-		wp_set_script_translations( 'mdcwfb-frontend', 'mdcodeworks-form-builder' );
+		wp_set_script_translations( 'mdcwfb-frontend', 'md-codeworks-form-builder' );
 	}
 
 	/**
@@ -148,7 +148,7 @@ final class Plugin {
 				'settingsUrl'    => Settings::url(),
 			)
 		);
-		wp_set_script_translations( 'mdcwfb-admin', 'mdcodeworks-form-builder' );
+		wp_set_script_translations( 'mdcwfb-admin', 'md-codeworks-form-builder' );
 	}
 
 	/**
@@ -169,8 +169,8 @@ final class Plugin {
 	 */
 	public function action_links( $links ) {
 		$extra = array(
-			sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'edit.php?post_type=' . CPT::POST_TYPE ) ), esc_html__( 'Forms', 'mdcodeworks-form-builder' ) ),
-			sprintf( '<a href="%s">%s</a>', esc_url( Settings::url() ), esc_html__( 'Settings', 'mdcodeworks-form-builder' ) ),
+			sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'edit.php?post_type=' . CPT::POST_TYPE ) ), esc_html__( 'Forms', 'md-codeworks-form-builder' ) ),
+			sprintf( '<a href="%s">%s</a>', esc_url( Settings::url() ), esc_html__( 'Settings', 'md-codeworks-form-builder' ) ),
 		);
 		return array_merge( $extra, $links );
 	}
@@ -187,7 +187,7 @@ final class Plugin {
 			$meta[] = sprintf(
 				'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
 				esc_url( 'https://paypal.me/MDelMoro' ),
-				esc_html__( 'Donate', 'mdcodeworks-form-builder' )
+				esc_html__( 'Donate', 'md-codeworks-form-builder' )
 			);
 		}
 		return $meta;

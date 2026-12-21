@@ -31,7 +31,7 @@
 			var text = copy.getAttribute( 'data-mdcwfb-copy' );
 			if ( navigator.clipboard && window.isSecureContext ) {
 				navigator.clipboard.writeText( text ).then( function () {
-					flash( copy, __( 'Copied!', 'mdcodeworks-form-builder' ) );
+					flash( copy, __( 'Copied!', 'md-codeworks-form-builder' ) );
 				} );
 			} else {
 				var area = document.createElement( 'textarea' );
@@ -40,7 +40,7 @@
 				area.select();
 				document.execCommand( 'copy' );
 				document.body.removeChild( area );
-				flash( copy, __( 'Copied!', 'mdcodeworks-form-builder' ) );
+				flash( copy, __( 'Copied!', 'md-codeworks-form-builder' ) );
 			}
 			return;
 		}

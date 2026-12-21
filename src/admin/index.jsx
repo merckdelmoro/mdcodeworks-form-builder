@@ -1,5 +1,5 @@
 /**
- * Form builder (Forms › Edit form). Edits the form configuration and keeps it in a hidden input,
+ * Form builder (MD Forms › Edit Form). Edits the form configuration and keeps it in a hidden input,
  * which WordPress saves with the post (CPT::save() sanitizes it).
  *
  * Tabs: Build (steps and fields), Settings (email, messages, spam protection), Preview.
@@ -93,7 +93,7 @@ function FieldCard( {
 					className="mdcwfb-drag"
 					title={ __(
 						'Drag to reorder',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 					aria-hidden="true"
 					onMouseDown={ () => setCanDrag( true ) }
@@ -114,13 +114,13 @@ function FieldCard( {
 				>
 					<span className="mdcwfb-field-card__label">
 						{ field.label ||
-							__( '(no label)', 'mdcodeworks-form-builder' ) }
+							__( '(no label)', 'md-codeworks-form-builder' ) }
 						{ field.required && (
 							<span
 								className="mdcwfb-required"
 								title={ __(
 									'Required',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 							>
 								*
@@ -136,7 +136,7 @@ function FieldCard( {
 							<span className="mdcwfb-badge">
 								{ __(
 									'Half width',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 							</span>
 						) }
@@ -148,7 +148,7 @@ function FieldCard( {
 								/>
 								{ __(
 									'Conditional',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 							</span>
 						) }
@@ -158,28 +158,28 @@ function FieldCard( {
 					<Button
 						size="small"
 						icon="arrow-up-alt2"
-						label={ __( 'Move up', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Move up', 'md-codeworks-form-builder' ) }
 						disabled={ index === 0 }
 						onClick={ () => onMove( -1 ) }
 					/>
 					<Button
 						size="small"
 						icon="arrow-down-alt2"
-						label={ __( 'Move down', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Move down', 'md-codeworks-form-builder' ) }
 						disabled={ index === count - 1 }
 						onClick={ () => onMove( 1 ) }
 					/>
 					<Button
 						size="small"
 						icon="admin-page"
-						label={ __( 'Duplicate', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Duplicate', 'md-codeworks-form-builder' ) }
 						onClick={ onDuplicate }
 					/>
 					<Button
 						size="small"
 						icon="trash"
 						isDestructive
-						label={ __( 'Delete', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Delete', 'md-codeworks-form-builder' ) }
 						onClick={ onDelete }
 					/>
 				</div>
@@ -254,7 +254,7 @@ function BuildTab( { config, setConfig } ) {
 		const next = {
 			id: uid( 'step' ),
 			title: sprintf(
-				__( 'Step %d', 'mdcodeworks-form-builder' ),
+				__( 'Step %d', 'md-codeworks-form-builder' ),
 				steps.length + 1
 			),
 			fields: [],
@@ -273,7 +273,7 @@ function BuildTab( { config, setConfig } ) {
 			! window.confirm(
 				__(
 					'Delete this step and its fields?',
-					'mdcodeworks-form-builder'
+					'md-codeworks-form-builder'
 				)
 			)
 		) {
@@ -319,10 +319,10 @@ function BuildTab( { config, setConfig } ) {
 		<div className="mdcwfb-build">
 			<aside
 				className="mdcwfb-palette"
-				aria-label={ __( 'Add a field', 'mdcodeworks-form-builder' ) }
+				aria-label={ __( 'Add a field', 'md-codeworks-form-builder' ) }
 			>
 				<h3 className="mdcwfb-panel-title">
-					{ __( 'Add a field', 'mdcodeworks-form-builder' ) }
+					{ __( 'Add a field', 'md-codeworks-form-builder' ) }
 				</h3>
 				{ GROUPS.map( ( group ) => {
 					const types = Object.entries( FIELD_TYPES ).filter(
@@ -358,7 +358,7 @@ function BuildTab( { config, setConfig } ) {
 				<div
 					className="mdcwfb-step-tabs"
 					role="tablist"
-					aria-label={ __( 'Steps', 'mdcodeworks-form-builder' ) }
+					aria-label={ __( 'Steps', 'md-codeworks-form-builder' ) }
 				>
 					{ steps.map( ( s, i ) => (
 						<button
@@ -376,7 +376,7 @@ function BuildTab( { config, setConfig } ) {
 								{ s.title ||
 									__(
 										'Untitled step',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									) }
 							</span>
 							<span className="mdcwfb-step-tab__count">
@@ -389,7 +389,7 @@ function BuildTab( { config, setConfig } ) {
 						icon="plus-alt2"
 						onClick={ addStep }
 					>
-						{ __( 'Add step', 'mdcodeworks-form-builder' ) }
+						{ __( 'Add step', 'md-codeworks-form-builder' ) }
 					</Button>
 				</div>
 
@@ -398,14 +398,14 @@ function BuildTab( { config, setConfig } ) {
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
 						className="mdcwfb-step-title"
-						label={ __( 'Step title', 'mdcodeworks-form-builder' ) }
+						label={ __( 'Step title', 'md-codeworks-form-builder' ) }
 						value={ step.title }
 						onChange={ ( title ) => updateStep( { title } ) }
 						help={
 							steps.length === 1
 								? __(
 										'Add a second step to turn this into a multi-step form.',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									)
 								: undefined
 						}
@@ -416,7 +416,7 @@ function BuildTab( { config, setConfig } ) {
 							icon="arrow-left-alt2"
 							label={ __(
 								'Move step left',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							disabled={ stepIndex === 0 }
 							onClick={ () =>
@@ -430,7 +430,7 @@ function BuildTab( { config, setConfig } ) {
 							icon="arrow-right-alt2"
 							label={ __(
 								'Move step right',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							disabled={ stepIndex === steps.length - 1 }
 							onClick={ () =>
@@ -445,7 +445,7 @@ function BuildTab( { config, setConfig } ) {
 							isDestructive
 							label={ __(
 								'Delete step',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							disabled={ steps.length <= 1 }
 							onClick={ deleteStep }
@@ -494,7 +494,7 @@ function BuildTab( { config, setConfig } ) {
 								copy.label = sprintf(
 									__(
 										'%s (copy)',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									),
 									field.label
 								);
@@ -524,13 +524,13 @@ function BuildTab( { config, setConfig } ) {
 							<strong>
 								{ __(
 									'This step has no fields yet',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 							</strong>
 							<span>
 								{ __(
 									'Pick a field type on the left to add it here.',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 							</span>
 						</div>
@@ -570,13 +570,13 @@ function SettingsTab( { config, setConfig } ) {
 						<h3>
 							{ __(
 								'Email notification',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						</h3>
 						<p>
 							{ __(
 								'Every entry is saved under Entries. You can also get it by email.',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						</p>
 					</div>
@@ -585,7 +585,7 @@ function SettingsTab( { config, setConfig } ) {
 					__nextHasNoMarginBottom
 					label={ __(
 						'Send an email for each entry',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 					checked={ !! s.sendEmail }
 					onChange={ set( 'sendEmail' ) }
@@ -597,13 +597,13 @@ function SettingsTab( { config, setConfig } ) {
 							__next40pxDefaultSize
 							label={ __(
 								'Send to',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							value={ s.emailTo }
 							onChange={ set( 'emailTo' ) }
 							help={ __(
 								'Separate several addresses with commas.',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						/>
 						<TextControl
@@ -611,7 +611,7 @@ function SettingsTab( { config, setConfig } ) {
 							__next40pxDefaultSize
 							label={ __(
 								'Subject',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							value={ s.emailSubject }
 							onChange={ set( 'emailSubject' ) }
@@ -620,7 +620,7 @@ function SettingsTab( { config, setConfig } ) {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Attach uploaded files',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 							checked={ !! s.attachUploads }
 							onChange={ set( 'attachUploads' ) }
@@ -637,12 +637,12 @@ function SettingsTab( { config, setConfig } ) {
 					/>
 					<div>
 						<h3>
-							{ __( 'Messages', 'mdcodeworks-form-builder' ) }
+							{ __( 'Messages', 'md-codeworks-form-builder' ) }
 						</h3>
 						<p>
 							{ __(
 								'What visitors see on the button and after they send the form.',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						</p>
 					</div>
@@ -652,17 +652,17 @@ function SettingsTab( { config, setConfig } ) {
 					__next40pxDefaultSize
 					label={ __(
 						'Submit button text',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 					value={ s.submitText }
-					placeholder={ __( 'Submit', 'mdcodeworks-form-builder' ) }
+					placeholder={ __( 'Submit', 'md-codeworks-form-builder' ) }
 					onChange={ set( 'submitText' ) }
 				/>
 				<TextareaControl
 					__nextHasNoMarginBottom
 					label={ __(
 						'Success message',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 					rows={ 3 }
 					value={ s.successMessage }
@@ -680,13 +680,13 @@ function SettingsTab( { config, setConfig } ) {
 						<h3>
 							{ __(
 								'Spam protection',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						</h3>
 						<p>
 							{ __(
 								'A hidden honeypot field is always on. Turn on Google reCAPTCHA v2 ("I\'m not a robot") for more protection.',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						</p>
 					</div>
@@ -695,7 +695,7 @@ function SettingsTab( { config, setConfig } ) {
 					__nextHasNoMarginBottom
 					label={ __(
 						'Use Google reCAPTCHA v2',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 					checked={ !! s.enableRecaptcha }
 					onChange={ set( 'enableRecaptcha' ) }
@@ -708,16 +708,16 @@ function SettingsTab( { config, setConfig } ) {
 						{ recaptchaReady
 							? __(
 									'This form uses the reCAPTCHA keys saved in MD Forms › Settings.',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								)
 							: __(
 									'Add your reCAPTCHA v2 site key and secret key in MD Forms › Settings. Until then, reCAPTCHA stays off.',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }{ ' ' }
 						<a href={ settingsUrl }>
 							{ __(
 								'Open settings',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						</a>
 					</Notice>
@@ -737,7 +737,7 @@ function PreviewTab( { config } ) {
 	const [ device, setDevice ] = useState( 'desktop' );
 	const title =
 		document.getElementById( 'title' )?.value ||
-		__( 'Form preview', 'mdcodeworks-form-builder' );
+		__( 'Form preview', 'md-codeworks-form-builder' );
 	const data = useMemo(
 		() => ( {
 			formId: 0,
@@ -756,11 +756,11 @@ function PreviewTab( { config } ) {
 					options={ [
 						{
 							value: 'desktop',
-							label: __( 'Desktop', 'mdcodeworks-form-builder' ),
+							label: __( 'Desktop', 'md-codeworks-form-builder' ),
 						},
 						{
 							value: 'mobile',
-							label: __( 'Mobile', 'mdcodeworks-form-builder' ),
+							label: __( 'Mobile', 'md-codeworks-form-builder' ),
 						},
 					] }
 					onChange={ setDevice }
@@ -768,7 +768,7 @@ function PreviewTab( { config } ) {
 				<span className="mdcwfb-muted">
 					{ __(
 						'Try the form here. Nothing is sent.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 				</span>
 			</div>
@@ -839,17 +839,17 @@ function App( { initial } ) {
 	const tabs = [
 		{
 			id: 'build',
-			label: __( 'Build', 'mdcodeworks-form-builder' ),
+			label: __( 'Build', 'md-codeworks-form-builder' ),
 			icon: 'layout',
 		},
 		{
 			id: 'settings',
-			label: __( 'Settings', 'mdcodeworks-form-builder' ),
+			label: __( 'Settings', 'md-codeworks-form-builder' ),
 			icon: 'admin-generic',
 		},
 		{
 			id: 'preview',
-			label: __( 'Preview', 'mdcodeworks-form-builder' ),
+			label: __( 'Preview', 'md-codeworks-form-builder' ),
 			icon: 'visibility',
 		},
 	];
@@ -883,7 +883,7 @@ function App( { initial } ) {
 								'%d field',
 								'%d fields',
 								fieldCount,
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							),
 							fieldCount
 						) }
@@ -894,7 +894,7 @@ function App( { initial } ) {
 								'%d step',
 								'%d steps',
 								config.steps.length,
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							),
 							config.steps.length
 						) }
@@ -907,7 +907,7 @@ function App( { initial } ) {
 							/>
 							{ __(
 								'Unsaved changes: click Publish or Update to save',
-								'mdcodeworks-form-builder'
+								'md-codeworks-form-builder'
 							) }
 						</span>
 					) }
@@ -946,7 +946,7 @@ function normalize( raw ) {
 			: [
 					{
 						id: 'step_1',
-						title: __( 'Step 1', 'mdcodeworks-form-builder' ),
+						title: __( 'Step 1', 'md-codeworks-form-builder' ),
 						fields: [],
 					},
 				]

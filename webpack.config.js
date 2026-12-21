@@ -1,7 +1,7 @@
 /**
  * Build: @wordpress/scripts' webpack setup with the plugin's two entries.
  *
- *   build/admin/     the form builder (Forms › Edit form) and the admin screens' styles
+ *   build/admin/     the form builder (MD Forms › Edit Form) and the admin screens' styles
  *   build/frontend/  the public form, loaded only on pages that show a form
  *
  * React and the WordPress packages (element, i18n, components) are not bundled: they come from

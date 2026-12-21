@@ -107,7 +107,7 @@ function Progress( { steps, index } ) {
 			<p className="mdcwfb-sr-only" aria-live="polite">
 				{ /* translators: 1: current step number, 2: number of steps, 3: step title. */ }
 				{ sprintf(
-					__( 'Step %1$d of %2$d: %3$s', 'mdcodeworks-form-builder' ),
+					__( 'Step %1$d of %2$d: %3$s', 'md-codeworks-form-builder' ),
 					index + 1,
 					steps.length,
 					steps[ index ]?.title || ''
@@ -231,7 +231,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 				type: 'success',
 				message: __(
 					'Preview only: nothing was sent.',
-					'mdcodeworks-form-builder'
+					'md-codeworks-form-builder'
 				),
 			} );
 			return;
@@ -241,7 +241,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 				type: 'error',
 				message: __(
 					'Please confirm that you are not a robot.',
-					'mdcodeworks-form-builder'
+					'md-codeworks-form-builder'
 				),
 			} );
 			return;
@@ -293,7 +293,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 						result.data?.message ||
 						__(
 							'Something went wrong. Please try again.',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						),
 				} );
 				window.grecaptcha?.reset?.();
@@ -311,7 +311,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 				type: 'error',
 				message: __(
 					'Network error. Please check your connection and try again.',
-					'mdcodeworks-form-builder'
+					'md-codeworks-form-builder'
 				),
 			} );
 		} finally {
@@ -333,7 +333,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 					<Icon name="check" />
 				</span>
 				<h2 className="mdcwfb-title" id={ headingId }>
-					{ __( 'Thank you!', 'mdcodeworks-form-builder' ) }
+					{ __( 'Thank you!', 'md-codeworks-form-builder' ) }
 				</h2>
 				<p>{ status.message }</p>
 				<button
@@ -343,7 +343,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 				>
 					{ __(
 						'Send another response',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 				</button>
 			</div>
@@ -357,7 +357,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 				<p className="mdcwfb-alert">
 					{ __(
 						'This form has no fields yet.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					) }
 				</p>
 			</>
@@ -394,7 +394,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 					<label htmlFor={ `${ uid }-hp` }>
 						{ __(
 							'Leave this field empty',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						) }
 					</label>
 					<input
@@ -439,7 +439,7 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 							}
 						>
 							<Icon name="arrowLeft" />
-							{ __( 'Back', 'mdcodeworks-form-builder' ) }
+							{ __( 'Back', 'md-codeworks-form-builder' ) }
 						</button>
 					) }
 					<button
@@ -456,14 +456,14 @@ export function FormView( { data, preview = false, onDone, headingId } ) {
 						) }
 						{ isLast &&
 							( sending
-								? __( 'Sending…', 'mdcodeworks-form-builder' )
+								? __( 'Sending…', 'md-codeworks-form-builder' )
 								: settings.submitText ||
 									__(
 										'Submit',
-										'mdcodeworks-form-builder'
+										'md-codeworks-form-builder'
 									) ) }
 						{ ! isLast &&
-							__( 'Continue', 'mdcodeworks-form-builder' ) }
+							__( 'Continue', 'md-codeworks-form-builder' ) }
 						{ ! sending && (
 							<Icon name={ isLast ? 'send' : 'arrowRight' } />
 						) }
@@ -576,7 +576,7 @@ function Popup( { data, root } ) {
 				onClick={ () => setOpen( true ) }
 			>
 				{ data.buttonText ||
-					__( 'Open form', 'mdcodeworks-form-builder' ) }
+					__( 'Open form', 'md-codeworks-form-builder' ) }
 			</button>
 			{ open &&
 				createPortal(
@@ -601,7 +601,7 @@ function Popup( { data, root } ) {
 								onClick={ () => setOpen( false ) }
 								aria-label={ __(
 									'Close',
-									'mdcodeworks-form-builder'
+									'md-codeworks-form-builder'
 								) }
 							>
 								<Icon name="close" />

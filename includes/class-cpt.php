@@ -36,17 +36,17 @@ class CPT {
 			self::POST_TYPE,
 			array(
 				'labels'          => array(
-					'name'               => __( 'Forms', 'mdcodeworks-form-builder' ),
-					'singular_name'      => __( 'Form', 'mdcodeworks-form-builder' ),
-					'add_new'            => __( 'Add New Form', 'mdcodeworks-form-builder' ),
-					'add_new_item'       => __( 'Add New Form', 'mdcodeworks-form-builder' ),
-					'edit_item'          => __( 'Edit Form', 'mdcodeworks-form-builder' ),
-					'new_item'           => __( 'New Form', 'mdcodeworks-form-builder' ),
-					'search_items'       => __( 'Search Forms', 'mdcodeworks-form-builder' ),
-					'not_found'          => __( 'No forms yet. Create your first form to get started.', 'mdcodeworks-form-builder' ),
-					'not_found_in_trash' => __( 'No forms found in Trash.', 'mdcodeworks-form-builder' ),
-					'all_items'          => __( 'All Forms', 'mdcodeworks-form-builder' ),
-					'menu_name'          => __( 'MD Forms', 'mdcodeworks-form-builder' ),
+					'name'               => __( 'Forms', 'md-codeworks-form-builder' ),
+					'singular_name'      => __( 'Form', 'md-codeworks-form-builder' ),
+					'add_new'            => __( 'Add New Form', 'md-codeworks-form-builder' ),
+					'add_new_item'       => __( 'Add New Form', 'md-codeworks-form-builder' ),
+					'edit_item'          => __( 'Edit Form', 'md-codeworks-form-builder' ),
+					'new_item'           => __( 'New Form', 'md-codeworks-form-builder' ),
+					'search_items'       => __( 'Search Forms', 'md-codeworks-form-builder' ),
+					'not_found'          => __( 'No forms yet. Create your first form to get started.', 'md-codeworks-form-builder' ),
+					'not_found_in_trash' => __( 'No forms found in Trash.', 'md-codeworks-form-builder' ),
+					'all_items'          => __( 'All Forms', 'md-codeworks-form-builder' ),
+					'menu_name'          => __( 'MD Forms', 'md-codeworks-form-builder' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -65,8 +65,8 @@ class CPT {
 	 * Adds the builder and the "How to use" box.
 	 */
 	public static function add_meta_boxes() {
-		add_meta_box( 'mdcwfb-builder', __( 'Form Builder', 'mdcodeworks-form-builder' ), array( __CLASS__, 'render_builder' ), self::POST_TYPE, 'normal', 'high' );
-		add_meta_box( 'mdcwfb-usage', __( 'Display this form', 'mdcodeworks-form-builder' ), array( __CLASS__, 'render_usage' ), self::POST_TYPE, 'side', 'default' );
+		add_meta_box( 'mdcwfb-builder', __( 'Form Builder', 'md-codeworks-form-builder' ), array( __CLASS__, 'render_builder' ), self::POST_TYPE, 'normal', 'high' );
+		add_meta_box( 'mdcwfb-usage', __( 'Display this form', 'md-codeworks-form-builder' ), array( __CLASS__, 'render_usage' ), self::POST_TYPE, 'side', 'default' );
 	}
 
 	/**
@@ -79,8 +79,8 @@ class CPT {
 		$config = self::get_config( $post->ID );
 		$json   = wp_json_encode( $config );
 		echo '<input type="hidden" id="mdcwfb-config-input" name="mdcwfb_config" value="' . esc_attr( $json ) . '">';
-		echo '<div id="mdcwfb-admin-root" data-config="' . esc_attr( $json ) . '"><p class="mdcwfb-loading">' . esc_html__( 'Loading the form builder…', 'mdcodeworks-form-builder' ) . '</p></div>';
-		echo '<noscript><p>' . esc_html__( 'The form builder needs JavaScript.', 'mdcodeworks-form-builder' ) . '</p></noscript>';
+		echo '<div id="mdcwfb-admin-root" data-config="' . esc_attr( $json ) . '"><p class="mdcwfb-loading">' . esc_html__( 'Loading the form builder…', 'md-codeworks-form-builder' ) . '</p></div>';
+		echo '<noscript><p>' . esc_html__( 'The form builder needs JavaScript.', 'md-codeworks-form-builder' ) . '</p></noscript>';
 	}
 
 	/**
@@ -90,19 +90,19 @@ class CPT {
 	 */
 	public static function render_usage( $post ) {
 		if ( 'auto-draft' === $post->post_status ) {
-			echo '<p>' . esc_html__( 'Publish the form to get its shortcode.', 'mdcodeworks-form-builder' ) . '</p>';
+			echo '<p>' . esc_html__( 'Publish the form to get its shortcode.', 'md-codeworks-form-builder' ) . '</p>';
 			return;
 		}
-		echo '<p>' . esc_html__( 'Inline form:', 'mdcodeworks-form-builder' ) . '</p>';
+		echo '<p>' . esc_html__( 'Inline form:', 'md-codeworks-form-builder' ) . '</p>';
 		echo '<input type="text" class="mdcwfb-shortcode-input widefat" readonly value="' . esc_attr( Shortcode::example( $post->ID, 'inline' ) ) . '">';
-		echo '<p>' . esc_html__( 'Button that opens a popup:', 'mdcodeworks-form-builder' ) . '</p>';
+		echo '<p>' . esc_html__( 'Button that opens a popup:', 'md-codeworks-form-builder' ) . '</p>';
 		echo '<input type="text" class="mdcwfb-shortcode-input widefat" readonly value="' . esc_attr( Shortcode::example( $post->ID, 'modal' ) ) . '">';
-		echo '<p class="description">' . esc_html__( 'With Elementor, use the "MD Form" or "MD Form Popup" widget.', 'mdcodeworks-form-builder' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'With Elementor, use the "MD Form" or "MD Form Popup" widget.', 'md-codeworks-form-builder' ) . '</p>';
 		if ( current_user_can( Entries::capability() ) ) {
 			printf(
 				'<p><a class="button" href="%s">%s</a></p>',
 				esc_url( Entries::url( array( 'form_id' => $post->ID ) ) ),
-				esc_html__( 'View entries', 'mdcodeworks-form-builder' )
+				esc_html__( 'View entries', 'md-codeworks-form-builder' )
 			);
 		}
 	}
@@ -128,20 +128,20 @@ class CPT {
 			array(
 				'settings' => array(
 					'emailTo'        => get_option( 'admin_email' ),
-					'emailSubject'   => __( 'New form submission', 'mdcodeworks-form-builder' ),
-					'successMessage' => __( 'Thank you. Your message has been sent.', 'mdcodeworks-form-builder' ),
-					'submitText'     => __( 'Submit', 'mdcodeworks-form-builder' ),
+					'emailSubject'   => __( 'New form submission', 'md-codeworks-form-builder' ),
+					'successMessage' => __( 'Thank you. Your message has been sent.', 'md-codeworks-form-builder' ),
+					'submitText'     => __( 'Submit', 'md-codeworks-form-builder' ),
 					'sendEmail'      => true,
 					'attachUploads'  => true,
 				),
 				'steps'    => array(
 					array(
 						'id'     => 'step_1',
-						'title'  => __( 'Step 1', 'mdcodeworks-form-builder' ),
+						'title'  => __( 'Step 1', 'md-codeworks-form-builder' ),
 						'fields' => array(
 							array(
 								'id'       => 'field_name',
-								'label'    => __( 'Name', 'mdcodeworks-form-builder' ),
+								'label'    => __( 'Name', 'md-codeworks-form-builder' ),
 								'name'     => 'name',
 								'type'     => 'text',
 								'required' => true,
@@ -149,7 +149,7 @@ class CPT {
 							),
 							array(
 								'id'       => 'field_email',
-								'label'    => __( 'Email', 'mdcodeworks-form-builder' ),
+								'label'    => __( 'Email', 'md-codeworks-form-builder' ),
 								'name'     => 'email',
 								'type'     => 'email',
 								'required' => true,
@@ -157,7 +157,7 @@ class CPT {
 							),
 							array(
 								'id'    => 'field_message',
-								'label' => __( 'Message', 'mdcodeworks-form-builder' ),
+								'label' => __( 'Message', 'md-codeworks-form-builder' ),
 								'name'  => 'message',
 								'type'  => 'textarea',
 							),
@@ -247,7 +247,7 @@ class CPT {
 		if ( empty( $clean['steps'] ) ) {
 			$clean['steps'][] = array(
 				'id'     => 'step_1',
-				'title'  => __( 'Step 1', 'mdcodeworks-form-builder' ),
+				'title'  => __( 'Step 1', 'md-codeworks-form-builder' ),
 				'fields' => array(),
 			);
 		}
@@ -291,10 +291,10 @@ class CPT {
 				'no_found_rows'  => true,
 			)
 		);
-		$options = array( '' => __( 'Select a form', 'mdcodeworks-form-builder' ) );
+		$options = array( '' => __( 'Select a form', 'md-codeworks-form-builder' ) );
 		foreach ( $posts as $post ) {
 			/* translators: %d: form ID. */
-			$options[ $post->ID ] = $post->post_title ? $post->post_title : sprintf( __( 'Form #%d', 'mdcodeworks-form-builder' ), $post->ID );
+			$options[ $post->ID ] = $post->post_title ? $post->post_title : sprintf( __( 'Form #%d', 'md-codeworks-form-builder' ), $post->ID );
 		}
 		return $options;
 	}

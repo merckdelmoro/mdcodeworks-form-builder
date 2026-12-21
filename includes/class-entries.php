@@ -128,12 +128,12 @@ class Entries {
 	 * Adds Entries under the Forms menu, with an unread count.
 	 */
 	public static function admin_menu() {
-		$label  = __( 'Entries', 'mdcodeworks-form-builder' );
+		$label  = __( 'Entries', 'md-codeworks-form-builder' );
 		$unread = self::unread_count();
 		if ( $unread ) {
 			$label .= sprintf( ' <span class="awaiting-mod count-%1$d"><span class="pending-count">%2$s</span></span>', $unread, number_format_i18n( $unread ) );
 		}
-		add_submenu_page( 'edit.php?post_type=' . CPT::POST_TYPE, __( 'Entries', 'mdcodeworks-form-builder' ), $label, self::capability(), self::PAGE, array( __CLASS__, 'render_page' ) );
+		add_submenu_page( 'edit.php?post_type=' . CPT::POST_TYPE, __( 'Entries', 'md-codeworks-form-builder' ), $label, self::capability(), self::PAGE, array( __CLASS__, 'render_page' ) );
 	}
 
 	/**
@@ -160,7 +160,7 @@ class Entries {
 	 */
 	public static function render_page() {
 		if ( ! current_user_can( self::capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to view entries.', 'mdcodeworks-form-builder' ) );
+			wp_die( esc_html__( 'You are not allowed to view entries.', 'md-codeworks-form-builder' ) );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only screen navigation.
 		$view     = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : '';
@@ -171,8 +171,8 @@ class Entries {
 		if ( $entry_id && in_array( $view, array( 'entry', 'edit' ), true ) ) {
 			$entry = self::get( $entry_id );
 			if ( ! $entry ) {
-				self::header( __( 'Entry not found', 'mdcodeworks-form-builder' ), self::url() );
-				echo '<div class="mdcwfb-card mdcwfb-empty-state"><p>' . esc_html__( 'This entry no longer exists.', 'mdcodeworks-form-builder' ) . '</p></div>';
+				self::header( __( 'Entry not found', 'md-codeworks-form-builder' ), self::url() );
+				echo '<div class="mdcwfb-card mdcwfb-empty-state"><p>' . esc_html__( 'This entry no longer exists.', 'md-codeworks-form-builder' ) . '</p></div>';
 			} elseif ( 'edit' === $view ) {
 				self::render_edit( $entry );
 			} else {
@@ -194,7 +194,7 @@ class Entries {
 	private static function header( $title, $back = '', $extra = '' ) {
 		echo '<div class="mdcwfb-page-header"><div>';
 		if ( $back ) {
-			echo '<a class="mdcwfb-back" href="' . esc_url( $back ) . '"><span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>' . esc_html__( 'All entries', 'mdcodeworks-form-builder' ) . '</a>';
+			echo '<a class="mdcwfb-back" href="' . esc_url( $back ) . '"><span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>' . esc_html__( 'All entries', 'md-codeworks-form-builder' ) . '</a>';
 		}
 		echo '<h1 class="mdcwfb-title">' . esc_html( $title ) . '</h1></div>';
 		if ( $extra ) {
@@ -211,8 +211,8 @@ class Entries {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only selects a fixed message.
 		$done     = isset( $_GET['mdcwfb_done'] ) ? sanitize_key( $_GET['mdcwfb_done'] ) : '';
 		$messages = array(
-			'deleted' => __( 'Entry deleted.', 'mdcodeworks-form-builder' ),
-			'updated' => __( 'Entry updated.', 'mdcodeworks-form-builder' ),
+			'deleted' => __( 'Entry deleted.', 'md-codeworks-form-builder' ),
+			'updated' => __( 'Entry updated.', 'md-codeworks-form-builder' ),
 		);
 		if ( isset( $messages[ $done ] ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $messages[ $done ] ) . '</p></div>';
@@ -286,28 +286,28 @@ class Entries {
 				),
 				'mdcwfb_export_' . $form_id
 			);
-			$export     = '<a class="button" href="' . esc_url( $export_url ) . '"><span class="dashicons dashicons-download" aria-hidden="true"></span> ' . esc_html__( 'Export CSV', 'mdcodeworks-form-builder' ) . '</a>';
+			$export     = '<a class="button" href="' . esc_url( $export_url ) . '"><span class="dashicons dashicons-download" aria-hidden="true"></span> ' . esc_html__( 'Export CSV', 'md-codeworks-form-builder' ) . '</a>';
 		}
-		self::header( __( 'Entries', 'mdcodeworks-form-builder' ), '', $export );
+		self::header( __( 'Entries', 'md-codeworks-form-builder' ), '', $export );
 
 		if ( ! $forms ) {
-			echo '<div class="mdcwfb-card mdcwfb-empty-state"><span class="dashicons dashicons-feedback" aria-hidden="true"></span><h2>' . esc_html__( 'No forms yet', 'mdcodeworks-form-builder' ) . '</h2><p>' . esc_html__( 'Create a form, place it on a page, and its entries will appear here.', 'mdcodeworks-form-builder' ) . '</p>';
-			echo '<a class="button button-primary" href="' . esc_url( admin_url( 'post-new.php?post_type=' . CPT::POST_TYPE ) ) . '">' . esc_html__( 'Create a form', 'mdcodeworks-form-builder' ) . '</a></div>';
+			echo '<div class="mdcwfb-card mdcwfb-empty-state"><span class="dashicons dashicons-feedback" aria-hidden="true"></span><h2>' . esc_html__( 'No forms yet', 'md-codeworks-form-builder' ) . '</h2><p>' . esc_html__( 'Create a form, place it on a page, and its entries will appear here.', 'md-codeworks-form-builder' ) . '</p>';
+			echo '<a class="button button-primary" href="' . esc_url( admin_url( 'post-new.php?post_type=' . CPT::POST_TYPE ) ) . '">' . esc_html__( 'Create a form', 'md-codeworks-form-builder' ) . '</a></div>';
 			return;
 		}
 
 		// Toolbar: form picker and search.
 		echo '<form method="get" class="mdcwfb-toolbar">';
 		echo '<input type="hidden" name="post_type" value="' . esc_attr( CPT::POST_TYPE ) . '"><input type="hidden" name="page" value="' . esc_attr( self::PAGE ) . '">';
-		echo '<label class="screen-reader-text" for="mdcwfb-form-filter">' . esc_html__( 'Form', 'mdcodeworks-form-builder' ) . '</label><select id="mdcwfb-form-filter" name="form_id">';
+		echo '<label class="screen-reader-text" for="mdcwfb-form-filter">' . esc_html__( 'Form', 'md-codeworks-form-builder' ) . '</label><select id="mdcwfb-form-filter" name="form_id">';
 		foreach ( $forms as $form ) {
 			/* translators: %d: form ID. */
-			$title = $form->post_title ? $form->post_title : sprintf( __( 'Form #%d', 'mdcodeworks-form-builder' ), $form->ID );
+			$title = $form->post_title ? $form->post_title : sprintf( __( 'Form #%d', 'md-codeworks-form-builder' ), $form->ID );
 			echo '<option value="' . esc_attr( $form->ID ) . '"' . selected( $form_id, $form->ID, false ) . '>' . esc_html( $title ) . '</option>';
 		}
 		echo '</select>';
-		echo '<label class="screen-reader-text" for="mdcwfb-search">' . esc_html__( 'Search entries', 'mdcodeworks-form-builder' ) . '</label><input type="search" id="mdcwfb-search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search entries…', 'mdcodeworks-form-builder' ) . '">';
-		submit_button( __( 'Filter', 'mdcodeworks-form-builder' ), 'secondary', '', false );
+		echo '<label class="screen-reader-text" for="mdcwfb-search">' . esc_html__( 'Search entries', 'md-codeworks-form-builder' ) . '</label><input type="search" id="mdcwfb-search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search entries…', 'md-codeworks-form-builder' ) . '">';
+		submit_button( __( 'Filter', 'md-codeworks-form-builder' ), 'secondary', '', false );
 		echo '</form>';
 
 		$table  = Installer::table();
@@ -330,12 +330,12 @@ class Entries {
 		echo '<div class="mdcwfb-card mdcwfb-card--flush">';
 		echo '<div class="mdcwfb-card-head"><strong>';
 		/* translators: %s: number of entries. */
-		echo esc_html( sprintf( _n( '%s entry', '%s entries', $total, 'mdcodeworks-form-builder' ), number_format_i18n( $total ) ) );
+		echo esc_html( sprintf( _n( '%s entry', '%s entries', $total, 'md-codeworks-form-builder' ), number_format_i18n( $total ) ) );
 		echo '</strong></div>';
 
 		if ( ! $entries ) {
-			echo '<div class="mdcwfb-empty-state"><span class="dashicons dashicons-email-alt" aria-hidden="true"></span><h2>' . esc_html( '' !== $search ? __( 'No matching entries', 'mdcodeworks-form-builder' ) : __( 'No entries yet', 'mdcodeworks-form-builder' ) ) . '</h2>';
-			echo '<p>' . esc_html__( 'Entries appear here as soon as visitors send this form.', 'mdcodeworks-form-builder' ) . '</p></div></div>';
+			echo '<div class="mdcwfb-empty-state"><span class="dashicons dashicons-email-alt" aria-hidden="true"></span><h2>' . esc_html( '' !== $search ? __( 'No matching entries', 'md-codeworks-form-builder' ) : __( 'No entries yet', 'md-codeworks-form-builder' ) ) . '</h2>';
+			echo '<p>' . esc_html__( 'Entries appear here as soon as visitors send this form.', 'md-codeworks-form-builder' ) . '</p></div></div>';
 			return;
 		}
 
@@ -343,7 +343,7 @@ class Entries {
 		foreach ( $columns as $column ) {
 			echo '<th scope="col">' . esc_html( $column['label'] ? $column['label'] : $column['name'] ) . '</th>';
 		}
-		echo '<th scope="col">' . esc_html__( 'Submitted', 'mdcodeworks-form-builder' ) . '</th><th scope="col" class="mdcwfb-col-actions"><span class="screen-reader-text">' . esc_html__( 'Actions', 'mdcodeworks-form-builder' ) . '</span></th></tr></thead><tbody>';
+		echo '<th scope="col">' . esc_html__( 'Submitted', 'md-codeworks-form-builder' ) . '</th><th scope="col" class="mdcwfb-col-actions"><span class="screen-reader-text">' . esc_html__( 'Actions', 'md-codeworks-form-builder' ) . '</span></th></tr></thead><tbody>';
 
 		foreach ( $entries as $entry ) {
 			$data     = json_decode( (string) $entry->entry_data, true );
@@ -355,12 +355,12 @@ class Entries {
 				)
 			);
 			$unread   = 'unread' === $entry->status;
-			echo '<tr class="' . ( $unread ? 'is-unread' : '' ) . '"><td class="mdcwfb-col-id"><a href="' . esc_url( $view_url ) . '">' . ( $unread ? '<span class="mdcwfb-dot" title="' . esc_attr__( 'Unread', 'mdcodeworks-form-builder' ) . '"></span>' : '' ) . esc_html( $entry->id ) . '</a></td>';
+			echo '<tr class="' . ( $unread ? 'is-unread' : '' ) . '"><td class="mdcwfb-col-id"><a href="' . esc_url( $view_url ) . '">' . ( $unread ? '<span class="mdcwfb-dot" title="' . esc_attr__( 'Unread', 'md-codeworks-form-builder' ) . '"></span>' : '' ) . esc_html( $entry->id ) . '</a></td>';
 			foreach ( $columns as $column ) {
 				echo '<td>' . esc_html( self::excerpt( $column, $data[ $column['name'] ] ?? '' ) ) . '</td>';
 			}
 			echo '<td class="mdcwfb-muted">' . esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $entry->created_at ) ) . '</td>';
-			echo '<td class="mdcwfb-col-actions"><a class="button button-small" href="' . esc_url( $view_url ) . '">' . esc_html__( 'Open', 'mdcodeworks-form-builder' ) . '</a></td></tr>';
+			echo '<td class="mdcwfb-col-actions"><a class="button button-small" href="' . esc_url( $view_url ) . '">' . esc_html__( 'Open', 'md-codeworks-form-builder' ) . '</a></td></tr>';
 		}
 		echo '</tbody></table>';
 
@@ -417,11 +417,11 @@ class Entries {
 			),
 			'mdcwfb_delete_entry_' . (int) $entry->id
 		);
-		$actions    = '<a class="button" href="' . esc_url( $edit_url ) . '">' . esc_html__( 'Edit', 'mdcodeworks-form-builder' ) . '</a> '
-			. '<a class="button mdcwfb-button-danger" data-mdcwfb-confirm="' . esc_attr__( 'Delete this entry and its files permanently?', 'mdcodeworks-form-builder' ) . '" href="' . esc_url( $delete_url ) . '">' . esc_html__( 'Delete', 'mdcodeworks-form-builder' ) . '</a>';
+		$actions    = '<a class="button" href="' . esc_url( $edit_url ) . '">' . esc_html__( 'Edit', 'md-codeworks-form-builder' ) . '</a> '
+			. '<a class="button mdcwfb-button-danger" data-mdcwfb-confirm="' . esc_attr__( 'Delete this entry and its files permanently?', 'md-codeworks-form-builder' ) . '" href="' . esc_url( $delete_url ) . '">' . esc_html__( 'Delete', 'md-codeworks-form-builder' ) . '</a>';
 
 		/* translators: %d: entry ID. */
-		self::header( sprintf( __( 'Entry #%d', 'mdcodeworks-form-builder' ), (int) $entry->id ), self::url( array( 'form_id' => (int) $entry->form_id ) ), $actions );
+		self::header( sprintf( __( 'Entry #%d', 'md-codeworks-form-builder' ), (int) $entry->id ), self::url( array( 'form_id' => (int) $entry->form_id ) ), $actions );
 
 		echo '<div class="mdcwfb-entry-layout"><div class="mdcwfb-card"><dl class="mdcwfb-entry-values">';
 		foreach ( $fields as $field ) {
@@ -441,7 +441,7 @@ class Entries {
 			echo '<div class="mdcwfb-entry-row"><dt>' . esc_html( $key ) . '</dt><dd>' . nl2br( esc_html( $text ) ) . '</dd></div>';
 		}
 		if ( $files ) {
-			echo '<div class="mdcwfb-entry-row"><dt>' . esc_html__( 'Files', 'mdcodeworks-form-builder' ) . '</dt><dd><ul class="mdcwfb-file-links">';
+			echo '<div class="mdcwfb-entry-row"><dt>' . esc_html__( 'Files', 'md-codeworks-form-builder' ) . '</dt><dd><ul class="mdcwfb-file-links">';
 			foreach ( $files as $index => $file ) {
 				$name = is_array( $file ) ? ( $file['name'] ?? '' ) : '';
 				echo '<li><span class="dashicons dashicons-media-default" aria-hidden="true"></span><a href="' . esc_url( Uploads::download_url( (int) $entry->id, (int) $index ) ) . '">' . esc_html( $name ) . '</a></li>';
@@ -450,14 +450,14 @@ class Entries {
 		}
 		echo '</dl></div>';
 
-		echo '<aside class="mdcwfb-card mdcwfb-entry-meta"><h2>' . esc_html__( 'Details', 'mdcodeworks-form-builder' ) . '</h2><dl>';
-		echo '<dt>' . esc_html__( 'Form', 'mdcodeworks-form-builder' ) . '</dt><dd>' . esc_html( $entry->form_title ) . '</dd>';
-		echo '<dt>' . esc_html__( 'Submitted', 'mdcodeworks-form-builder' ) . '</dt><dd>' . esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $entry->created_at ) ) . '</dd>';
+		echo '<aside class="mdcwfb-card mdcwfb-entry-meta"><h2>' . esc_html__( 'Details', 'md-codeworks-form-builder' ) . '</h2><dl>';
+		echo '<dt>' . esc_html__( 'Form', 'md-codeworks-form-builder' ) . '</dt><dd>' . esc_html( $entry->form_title ) . '</dd>';
+		echo '<dt>' . esc_html__( 'Submitted', 'md-codeworks-form-builder' ) . '</dt><dd>' . esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $entry->created_at ) ) . '</dd>';
 		if ( $entry->updated_at ) {
-			echo '<dt>' . esc_html__( 'Last edited', 'mdcodeworks-form-builder' ) . '</dt><dd>' . esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $entry->updated_at ) ) . '</dd>';
+			echo '<dt>' . esc_html__( 'Last edited', 'md-codeworks-form-builder' ) . '</dt><dd>' . esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $entry->updated_at ) ) . '</dd>';
 		}
 		if ( $entry->user_ip ) {
-			echo '<dt>' . esc_html__( 'IP address', 'mdcodeworks-form-builder' ) . '</dt><dd>' . esc_html( $entry->user_ip ) . '</dd>';
+			echo '<dt>' . esc_html__( 'IP address', 'md-codeworks-form-builder' ) . '</dt><dd>' . esc_html( $entry->user_ip ) . '</dd>';
 		}
 		echo '</dl></aside></div>';
 	}
@@ -477,7 +477,7 @@ class Entries {
 			)
 		);
 		/* translators: %d: entry ID. */
-		self::header( sprintf( __( 'Edit entry #%d', 'mdcodeworks-form-builder' ), (int) $entry->id ), $back );
+		self::header( sprintf( __( 'Edit entry #%d', 'md-codeworks-form-builder' ), (int) $entry->id ), $back );
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="mdcwfb-card mdcwfb-edit-entry">';
 		wp_nonce_field( 'mdcwfb_update_entry_' . (int) $entry->id );
@@ -486,13 +486,13 @@ class Entries {
 			$id = 'mdcwfb-edit-' . sanitize_key( $key );
 			echo '<div class="mdcwfb-edit-row"><label for="' . esc_attr( $id ) . '">' . esc_html( $key ) . '</label>';
 			if ( is_array( $value ) ) {
-				echo '<textarea id="' . esc_attr( $id ) . '" rows="4" class="large-text code" readonly>' . esc_textarea( (string) wp_json_encode( $value, JSON_PRETTY_PRINT ) ) . '</textarea><p class="description">' . esc_html__( 'Lists and repeater rows cannot be edited here.', 'mdcodeworks-form-builder' ) . '</p>';
+				echo '<textarea id="' . esc_attr( $id ) . '" rows="4" class="large-text code" readonly>' . esc_textarea( (string) wp_json_encode( $value, JSON_PRETTY_PRINT ) ) . '</textarea><p class="description">' . esc_html__( 'Lists and repeater rows cannot be edited here.', 'md-codeworks-form-builder' ) . '</p>';
 			} else {
 				echo '<textarea id="' . esc_attr( $id ) . '" name="entry_data[' . esc_attr( $key ) . ']" rows="2" class="large-text">' . esc_textarea( (string) $value ) . '</textarea>';
 			}
 			echo '</div>';
 		}
-		submit_button( __( 'Save changes', 'mdcodeworks-form-builder' ) );
+		submit_button( __( 'Save changes', 'md-codeworks-form-builder' ) );
 		echo '</form>';
 	}
 
@@ -503,11 +503,11 @@ class Entries {
 		$entry_id = isset( $_POST['entry_id'] ) ? absint( $_POST['entry_id'] ) : 0;
 		check_admin_referer( 'mdcwfb_update_entry_' . $entry_id );
 		if ( ! current_user_can( self::capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to edit entries.', 'mdcodeworks-form-builder' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to edit entries.', 'md-codeworks-form-builder' ), 403 );
 		}
 		$entry = self::get( $entry_id );
 		if ( ! $entry ) {
-			wp_die( esc_html__( 'Entry not found.', 'mdcodeworks-form-builder' ), 404 );
+			wp_die( esc_html__( 'Entry not found.', 'md-codeworks-form-builder' ), 404 );
 		}
 		$data = json_decode( (string) $entry->entry_data, true );
 		$data = is_array( $data ) ? $data : array();
@@ -550,7 +550,7 @@ class Entries {
 		$entry_id = isset( $_GET['entry_id'] ) ? absint( $_GET['entry_id'] ) : 0;
 		check_admin_referer( 'mdcwfb_delete_entry_' . $entry_id );
 		if ( ! current_user_can( self::capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to delete entries.', 'mdcodeworks-form-builder' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to delete entries.', 'md-codeworks-form-builder' ), 403 );
 		}
 		$entry   = self::get( $entry_id );
 		$form_id = $entry ? (int) $entry->form_id : 0;
@@ -579,7 +579,7 @@ class Entries {
 		$form_id = isset( $_GET['form_id'] ) ? absint( $_GET['form_id'] ) : 0;
 		check_admin_referer( 'mdcwfb_export_' . $form_id );
 		if ( ! current_user_can( self::capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to export entries.', 'mdcodeworks-form-builder' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to export entries.', 'md-codeworks-form-builder' ), 403 );
 		}
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table owned by the plugin.
@@ -598,7 +598,7 @@ class Entries {
 		foreach ( $fields as $field ) {
 			$head[] = $field['label'] ? $field['label'] : $field['name'];
 		}
-		$head[] = __( 'Submitted', 'mdcodeworks-form-builder' );
+		$head[] = __( 'Submitted', 'md-codeworks-form-builder' );
 		fputcsv( $out, array_map( array( __CLASS__, 'csv_cell' ), $head ), ',', '"', '' );
 		foreach ( $entries as $entry ) {
 			$data = json_decode( (string) $entry->entry_data, true );

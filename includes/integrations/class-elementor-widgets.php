@@ -71,7 +71,7 @@ abstract class Elementor_Form_Widget_Base extends Widget_Base {
 		$this->add_control(
 			'form_id',
 			array(
-				'label'   => esc_html__( 'Form', 'mdcodeworks-form-builder' ),
+				'label'   => esc_html__( 'Form', 'md-codeworks-form-builder' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => Elementor::forms(),
 				'default' => '',
@@ -80,15 +80,15 @@ abstract class Elementor_Form_Widget_Base extends Widget_Base {
 		$this->add_control(
 			'form_title',
 			array(
-				'label'       => esc_html__( 'Title', 'mdcodeworks-form-builder' ),
+				'label'       => esc_html__( 'Title', 'md-codeworks-form-builder' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => esc_html__( 'Form title', 'mdcodeworks-form-builder' ),
+				'placeholder' => esc_html__( 'Form title', 'md-codeworks-form-builder' ),
 			)
 		);
 		$this->add_control(
 			'show_title',
 			array(
-				'label'        => esc_html__( 'Show title', 'mdcodeworks-form-builder' ),
+				'label'        => esc_html__( 'Show title', 'md-codeworks-form-builder' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -103,16 +103,16 @@ abstract class Elementor_Form_Widget_Base extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_form',
 			array(
-				'label' => esc_html__( 'Form', 'mdcodeworks-form-builder' ),
+				'label' => esc_html__( 'Form', 'md-codeworks-form-builder' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
 		$colors = array(
-			'accent'     => esc_html__( 'Accent', 'mdcodeworks-form-builder' ),
-			'surface'    => esc_html__( 'Background', 'mdcodeworks-form-builder' ),
-			'text'       => esc_html__( 'Text', 'mdcodeworks-form-builder' ),
-			'field-bg'   => esc_html__( 'Field background', 'mdcodeworks-form-builder' ),
-			'field-line' => esc_html__( 'Field border', 'mdcodeworks-form-builder' ),
+			'accent'     => esc_html__( 'Accent', 'md-codeworks-form-builder' ),
+			'surface'    => esc_html__( 'Background', 'md-codeworks-form-builder' ),
+			'text'       => esc_html__( 'Text', 'md-codeworks-form-builder' ),
+			'field-bg'   => esc_html__( 'Field background', 'md-codeworks-form-builder' ),
+			'field-line' => esc_html__( 'Field border', 'md-codeworks-form-builder' ),
 		);
 		foreach ( $colors as $key => $label ) {
 			$this->add_control(
@@ -127,7 +127,7 @@ abstract class Elementor_Form_Widget_Base extends Widget_Base {
 		$this->add_control(
 			'radius',
 			array(
-				'label'      => esc_html__( 'Corner radius', 'mdcodeworks-form-builder' ),
+				'label'      => esc_html__( 'Corner radius', 'md-codeworks-form-builder' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array(
@@ -142,7 +142,7 @@ abstract class Elementor_Form_Widget_Base extends Widget_Base {
 		$this->add_responsive_control(
 			'padding',
 			array(
-				'label'      => esc_html__( 'Padding', 'mdcodeworks-form-builder' ),
+				'label'      => esc_html__( 'Padding', 'md-codeworks-form-builder' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array(
@@ -166,7 +166,7 @@ abstract class Elementor_Form_Widget_Base extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		$form_id  = absint( $settings['form_id'] ?? 0 );
 		if ( ! $form_id ) {
-			echo '<div class="mdcwfb-notice">' . esc_html__( 'Choose a form in the widget settings.', 'mdcodeworks-form-builder' ) . '</div>';
+			echo '<div class="mdcwfb-notice">' . esc_html__( 'Choose a form in the widget settings.', 'md-codeworks-form-builder' ) . '</div>';
 			return;
 		}
 		$args = array_merge(
@@ -201,7 +201,7 @@ class Elementor_Inline_Widget extends Elementor_Form_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'MD Form', 'mdcodeworks-form-builder' );
+		return esc_html__( 'MD Form', 'md-codeworks-form-builder' );
 	}
 
 	/**
@@ -211,7 +211,7 @@ class Elementor_Inline_Widget extends Elementor_Form_Widget_Base {
 		$this->start_controls_section(
 			'section_content',
 			array(
-				'label' => esc_html__( 'Form', 'mdcodeworks-form-builder' ),
+				'label' => esc_html__( 'Form', 'md-codeworks-form-builder' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			)
 		);
@@ -248,7 +248,7 @@ class Elementor_Popup_Widget extends Elementor_Form_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'MD Form Popup', 'mdcodeworks-form-builder' );
+		return esc_html__( 'MD Form Popup', 'md-codeworks-form-builder' );
 	}
 
 	/**
@@ -267,7 +267,7 @@ class Elementor_Popup_Widget extends Elementor_Form_Widget_Base {
 		$this->start_controls_section(
 			'section_content',
 			array(
-				'label' => esc_html__( 'Form', 'mdcodeworks-form-builder' ),
+				'label' => esc_html__( 'Form', 'md-codeworks-form-builder' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			)
 		);
@@ -275,27 +275,27 @@ class Elementor_Popup_Widget extends Elementor_Form_Widget_Base {
 		$this->add_control(
 			'button_text',
 			array(
-				'label'   => esc_html__( 'Button text', 'mdcodeworks-form-builder' ),
+				'label'   => esc_html__( 'Button text', 'md-codeworks-form-builder' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Open form', 'mdcodeworks-form-builder' ),
+				'default' => esc_html__( 'Open form', 'md-codeworks-form-builder' ),
 			)
 		);
 		$this->add_responsive_control(
 			'button_align',
 			array(
-				'label'     => esc_html__( 'Alignment', 'mdcodeworks-form-builder' ),
+				'label'     => esc_html__( 'Alignment', 'md-codeworks-form-builder' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => array(
 					'flex-start' => array(
-						'title' => esc_html__( 'Left', 'mdcodeworks-form-builder' ),
+						'title' => esc_html__( 'Left', 'md-codeworks-form-builder' ),
 						'icon'  => 'eicon-text-align-left',
 					),
 					'center'     => array(
-						'title' => esc_html__( 'Center', 'mdcodeworks-form-builder' ),
+						'title' => esc_html__( 'Center', 'md-codeworks-form-builder' ),
 						'icon'  => 'eicon-text-align-center',
 					),
 					'flex-end'   => array(
-						'title' => esc_html__( 'Right', 'mdcodeworks-form-builder' ),
+						'title' => esc_html__( 'Right', 'md-codeworks-form-builder' ),
 						'icon'  => 'eicon-text-align-right',
 					),
 				),

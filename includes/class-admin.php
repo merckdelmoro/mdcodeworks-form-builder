@@ -50,7 +50,7 @@ class Admin {
 			return;
 		}
 		wp_enqueue_script( 'mdcwfb-admin-ui', MDCWFB_URL . 'assets/js/admin-ui.js', array( 'wp-i18n' ), MDCWFB_VERSION, true );
-		wp_set_script_translations( 'mdcwfb-admin-ui', 'mdcodeworks-form-builder' );
+		wp_set_script_translations( 'mdcwfb-admin-ui', 'md-codeworks-form-builder' );
 	}
 
 	/**
@@ -62,9 +62,9 @@ class Admin {
 	public static function columns( $columns ) {
 		$date = $columns['date'] ?? null;
 		unset( $columns['date'] );
-		$columns['mdcwfb_shortcode'] = __( 'Shortcode', 'mdcodeworks-form-builder' );
-		$columns['mdcwfb_fields']    = __( 'Fields', 'mdcodeworks-form-builder' );
-		$columns['mdcwfb_entries']   = __( 'Entries', 'mdcodeworks-form-builder' );
+		$columns['mdcwfb_shortcode'] = __( 'Shortcode', 'md-codeworks-form-builder' );
+		$columns['mdcwfb_fields']    = __( 'Fields', 'md-codeworks-form-builder' );
+		$columns['mdcwfb_entries']   = __( 'Entries', 'md-codeworks-form-builder' );
 		if ( $date ) {
 			$columns['date'] = $date;
 		}
@@ -80,7 +80,7 @@ class Admin {
 	public static function column_content( $column, $post_id ) {
 		if ( 'mdcwfb_shortcode' === $column ) {
 			$code = Shortcode::example( $post_id );
-			echo '<span class="mdcwfb-code"><code>' . esc_html( $code ) . '</code><button type="button" class="button-link mdcwfb-copy" data-mdcwfb-copy="' . esc_attr( $code ) . '"><span class="dashicons dashicons-admin-page" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Copy shortcode', 'mdcodeworks-form-builder' ) . '</span></button></span>';
+			echo '<span class="mdcwfb-code"><code>' . esc_html( $code ) . '</code><button type="button" class="button-link mdcwfb-copy" data-mdcwfb-copy="' . esc_attr( $code ) . '"><span class="dashicons dashicons-admin-page" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Copy shortcode', 'md-codeworks-form-builder' ) . '</span></button></span>';
 		} elseif ( 'mdcwfb_fields' === $column ) {
 			$count = 0;
 			foreach ( CPT::get_config( $post_id )['steps'] as $step ) {
@@ -128,7 +128,7 @@ class Admin {
 	 */
 	public static function row_actions( $actions, $post ) {
 		if ( CPT::POST_TYPE === $post->post_type && current_user_can( Entries::capability() ) ) {
-			$actions['mdcwfb_entries'] = sprintf( '<a href="%s">%s</a>', esc_url( Entries::url( array( 'form_id' => $post->ID ) ) ), esc_html__( 'Entries', 'mdcodeworks-form-builder' ) );
+			$actions['mdcwfb_entries'] = sprintf( '<a href="%s">%s</a>', esc_url( Entries::url( array( 'form_id' => $post->ID ) ) ), esc_html__( 'Entries', 'md-codeworks-form-builder' ) );
 		}
 		return $actions;
 	}

@@ -8,15 +8,16 @@ for the WordPress.org submission see [WPORG-SUBMISSION.md](WPORG-SUBMISSION.md).
 | What | Value |
 | --- | --- |
 | Plugin name | MD Codeworks - Form Builder |
-| Slug / folder / text domain | `mdcodeworks-form-builder` |
-| Main file | `mdcodeworks-form-builder.php` |
+| GitHub repository | `merckdelmoro/mdcodeworks-form-builder` (note: no hyphen after `md`, unlike the slug) |
+| Slug / folder / text domain | `md-codeworks-form-builder` |
+| Main file | `md-codeworks-form-builder.php` |
 | PHP namespace | `MDCWFB` |
 | Constants | `MDCWFB_VERSION`, `MDCWFB_DB_VERSION`, `MDCWFB_FILE`, `MDCWFB_PATH`, `MDCWFB_URL`, `MDCWFB_BASENAME` |
 | Options | `mdcwfb_settings` (`store_ip`, `remove_data`, `recaptcha_site_key`, `recaptcha_secret_key`), `mdcwfb_db_version`, `mdcwfb_legacy_imported`, `mdcwfb_recaptcha_moved` |
 | Post type | `mdcwfb_form` (not public, admin UI only) |
 | Post meta | `_mdcwfb_config` (JSON-like array, see below) |
 | Table | `{$wpdb->prefix}mdcwfb_entries` |
-| Shortcode | `[mdcwfb_form]` (legacy alias `[merck_form]` only after a legacy import) |
+| Shortcode | `[mdcwfb_form]` (legacy alias `[merck_form]` only after a legacy import, and only if no other plugin registered it) |
 | AJAX action | `mdcwfb_submit` (logged in and out), nonce action `mdcwfb_submit` |
 | admin-post actions | `mdcwfb_download`, `mdcwfb_export_entries`, `mdcwfb_update_entry`, `mdcwfb_delete_entry` |
 | Script handles | `mdcwfb-frontend`, `mdcwfb-admin`, `mdcwfb-admin-ui` |
@@ -27,11 +28,11 @@ for the WordPress.org submission see [WPORG-SUBMISSION.md](WPORG-SUBMISSION.md).
 ## Layout
 
 ```
-mdcodeworks-form-builder.php   Header, constants, activation hook, boot
-uninstall.php                  Removes data only if the "remove data" setting is on (multisite aware)
+md-codeworks-form-builder.php   Header, constants, activation hook, boot
+uninstall.php                  Removes data only if the "Delete all forms, entries…" setting is on (multisite aware)
 includes/
   class-plugin.php             Loads classes, registers assets, Elementor bootstrap, plugin links
-  class-installer.php          Table (dbDelta), version option, upgrade check, legacy import, notices
+  class-installer.php          Table (dbDelta), version option, upgrade check, legacy import (converts forms, copies entries), notices
   class-fields.php             Field type registry, sanitizing, date/time rules, validation, display
   class-cpt.php                Post type, builder and "Display this form" meta boxes, config save/sanitize
   class-shortcode.php          [mdcwfb_form] renderer (outputs public config only)
@@ -51,7 +52,7 @@ src/
 build/                         Compiled output of src/ (committed and shipped, not minified)
 languages/                     Translation files (index.php placeholder)
 tools/
-  plugin-zip.mjs               Builds dist/mdcodeworks-form-builder.zip (shipped)
+  plugin-zip.mjs               Builds dist/md-codeworks-form-builder.zip (shipped)
   render-assets.mjs            Renders .wordpress-org/ icon, banner, screenshots (not shipped)
   asset-src/                   icon.svg and banner.html sources (not shipped)
 .wordpress-org/                Directory assets for the SVN /assets folder (not shipped)
@@ -77,7 +78,7 @@ Field keys: `id`, `type`, `label`, `name` (unique per form, auto-suffixed on sav
 `description`, `width` (`full`|`half`), `required`, `hideLabel`, `options` (choices), `multiple`,
 `maxFiles` (≤ 20), `allowedTypes` (filtered to WordPress-allowed extensions), `minDate`/`maxDate`
 (`""`, `today`, `+N`/`-N`, `YYYY-MM-DD`), `disableWeekends`, `disabledDates[]`, `minTime`/`maxTime`
-(`HH:MM`), `timeStep` (1–720), `conditions[]` (`{field, operator, value}`), `subFields[]` (repeater).
+(`HH:MM`), `timeStep` (1–720 on the server; the builder offers 1 and 5 to 120), `conditions[]` (`{field, operator, value}`), `subFields[]` (repeater).
 
 `CPT::sanitize_config()` is the single source of truth: every config written to meta goes through it.
 `CPT::public_config()` removes `emailTo` before a config is printed into a page, and adds
@@ -123,7 +124,7 @@ appears if the table is still missing. Entries of a form are deleted when the fo
    (`Fields::is_visible`), then validated (`Fields::validate_value`, repeater rows too). 422 JSON with
    per-field errors on failure; the front end jumps to the step of the first error.
 5. `Uploads::handle()`: count and extension checks, `wp_handle_upload` into the private folder with
-   random-prefixed names; all files of the submission are removed on any error.
+   random-prefixed names (original name kept after the prefix); all files of the submission are removed on any error.
 6. `mdcwfb_submission_values` filter, entry insert, notification email (`mdcwfb_email` filter;
    Reply-To is the first email field), `mdcwfb_after_submission` action.
 7. Error 500 only when both the entry and the email failed.
@@ -149,7 +150,8 @@ under `#poststuff` restores the form title size inside the postbox.
 
 ## Build
 
-Requirements: Node 22+, npm.
+Requirements: Node 22+, npm. The compiled scripts depend on the `react-jsx-runtime` script handle, which
+WordPress has only since 6.6, so `Requires at least` must not go below 6.6.
 
 ```powershell
 npm install
@@ -157,8 +159,8 @@ npm run build        # src/ -> build/ (unminified on purpose, for review)
 npm run start        # watch mode
 npm run lint:js
 npm run lint:css
-npm run make-pot     # needs WP-CLI: languages/mdcodeworks-form-builder.pot
-npm run plugin-zip   # dist/mdcodeworks-form-builder.zip
+npm run make-pot     # needs WP-CLI: languages/md-codeworks-form-builder.pot
+npm run plugin-zip   # builds, checks the version numbers, writes dist/md-codeworks-form-builder.zip
 npm run assets       # .wordpress-org/ icon, banner, screenshots (needs the test site, see below)
 ```
 
@@ -168,7 +170,8 @@ npm run assets       # .wordpress-org/ icon, banner, screenshots (needs the test
 
 `tools/plugin-zip.mjs` uses an include list (main file, uninstall.php, readme.txt, LICENSE.txt, includes,
 assets, build, languages, src, tools/plugin-zip.mjs, package.json, package-lock.json, webpack.config.js).
-`.distignore` mirrors it for `wp dist-archive`.
+It stops if the version differs between the plugin header, `MDCWFB_VERSION`, `Stable tag` and `package.json`.
+`.distignore` mirrors the list for `wp dist-archive`.
 
 ## Local test site
 
@@ -190,9 +193,16 @@ sample entries): copy `docs/testing/seed-demo.php` into the site root and run
 $studio = "$env:LOCALAPPDATA\studio_app\bin\studio.bat"
 $site = "C:\Users\merck\Studio\mdcwfb-test"
 & $studio wp --path $site plugin install plugin-check --activate
-& $studio wp --path $site plugin check mdcodeworks-form-builder
-& $studio wp --path $site plugin check mdcodeworks-form-builder --include-experimental --categories=general,plugin_repo,security,performance,accessibility
-& $studio wp --path $site plugin check mdcodeworks-form-builder --require=./wp-content/plugins/plugin-check/cli.php
+& $studio wp --path $site plugin check md-codeworks-form-builder
+& $studio wp --path $site plugin check md-codeworks-form-builder --include-experimental --categories=general,plugin_repo,security,performance,accessibility
+& $studio wp --path $site plugin check md-codeworks-form-builder --require=./wp-content/plugins/plugin-check/cli.php
+```
+
+WordPress.org runs this at upload (`Plugin_Scan::run_plugin_check()`), with the slug it derives from the
+plugin **name**. Run it too: a name that no longer matches the text domain shows up only here.
+
+```powershell
+& $studio wp --path $site plugin check md-codeworks-form-builder --slug=md-codeworks-form-builder --categories=plugin_repo --error-severity=7 --warning-severity=6 --include-low-severity-errors --exclude-checks=prefixing
 ```
 
 Always check the plugin installed from the zip, not the source folder (the source folder has
@@ -203,6 +213,6 @@ Always check the plugin installed from the zip, not the source folder (the sourc
 1. Bump `Version` in the plugin header, `MDCWFB_VERSION`, `Stable tag` in readme.txt and `package.json`.
    Bump `MDCWFB_DB_VERSION` only when the table schema changes.
 2. Add a changelog entry and an upgrade notice in readme.txt.
-3. `npm run build`, `npm run plugin-zip`.
-4. Install the zip on a clean test site, run Plugin Check (all three commands above), test a submission.
+3. `npm run plugin-zip` (it runs the build first).
+4. Install the zip on a clean test site, run Plugin Check (all four commands above), test a submission.
 5. Commit to SVN `trunk/`, tag `tags/X.Y.Z`, upload `.wordpress-org/*` to SVN `assets/`.

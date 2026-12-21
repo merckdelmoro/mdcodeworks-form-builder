@@ -1,4 +1,4 @@
-// Builds mdcodeworks-form-builder.zip: the files WordPress runs, plus the human-readable sources
+// Builds md-codeworks-form-builder.zip: the files WordPress runs, plus the human-readable sources
 // (src/) and the build configuration needed to regenerate build/ (WordPress.org guideline 4).
 // `npm run plugin-zip` runs the build first, then this script.
 //
@@ -12,12 +12,12 @@ const ROOT = path.resolve(
 	path.dirname( fileURLToPath( import.meta.url ) ),
 	'..'
 );
-const SLUG = 'mdcodeworks-form-builder';
+const SLUG = 'md-codeworks-form-builder';
 const OUT = path.join( ROOT, 'dist', `${ SLUG }.zip` );
 
 /** Files and folders shipped in the plugin. */
 const INCLUDE = [
-	'mdcodeworks-form-builder.php',
+	'md-codeworks-form-builder.php',
 	'uninstall.php',
 	'readme.txt',
 	'LICENSE.txt',
@@ -44,7 +44,7 @@ const SKIP = [
 
 /** These must exist, or the zip would not work. */
 const REQUIRED = [
-	'mdcodeworks-form-builder.php',
+	'md-codeworks-form-builder.php',
 	'readme.txt',
 	'LICENSE.txt',
 	'build/admin/index.js',
@@ -66,6 +66,22 @@ if ( missing.length ) {
 	console.error(
 		`Missing ${ missing.join( ', ' ) }. Run "npm run build" first.`
 	);
+	process.exit( 1 );
+}
+
+// WordPress.org rejects or mis-serves a release whose version numbers disagree.
+const read = ( file ) => fs.readFileSync( path.join( ROOT, file ), 'utf8' );
+const mainFile = read( `${ SLUG }.php` );
+const versions = {
+	'plugin header': mainFile.match( /^ \* Version:\s*(\S+)/m )?.[ 1 ],
+	MDCWFB_VERSION: mainFile.match( /'MDCWFB_VERSION', '([^']+)'/ )?.[ 1 ],
+	'readme.txt Stable tag': read( 'readme.txt' ).match(
+		/^Stable tag:\s*(\S+)/m
+	)?.[ 1 ],
+	'package.json': JSON.parse( read( 'package.json' ) ).version,
+};
+if ( new Set( Object.values( versions ) ).size !== 1 ) {
+	console.error( 'Version numbers do not match:', versions );
 	process.exit( 1 );
 }
 

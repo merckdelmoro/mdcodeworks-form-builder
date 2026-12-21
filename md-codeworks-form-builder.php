@@ -1,16 +1,16 @@
 <?php
 /**
  * Plugin Name:       MD Codeworks - Form Builder
- * Plugin URI:        https://wordpress.org/plugins/mdcodeworks-form-builder/
+ * Plugin URI:        https://github.com/merckdelmoro/mdcodeworks-form-builder
  * Description:       Visual multi-step form builder with date, time and calendar fields, conditional logic, repeaters, private file uploads, saved entries, a shortcode and Elementor widgets.
  * Version:           3.0.0
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            merckdelmoro
  * Author URI:        https://profiles.wordpress.org/merckdelmoro/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       mdcodeworks-form-builder
+ * Text Domain:       md-codeworks-form-builder
  * Domain Path:       /languages
  *
  * @package MDCodeworks_Form_Builder

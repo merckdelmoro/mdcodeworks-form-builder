@@ -44,7 +44,7 @@ class Shortcode {
 	 */
 	public static function example( $form_id, $display = 'inline' ) {
 		return 'modal' === $display
-			? sprintf( '[%s id="%d" display="modal" button_text="%s"]', self::TAG, $form_id, esc_attr__( 'Contact us', 'mdcodeworks-form-builder' ) )
+			? sprintf( '[%s id="%d" display="modal" button_text="%s"]', self::TAG, $form_id, esc_attr__( 'Contact us', 'md-codeworks-form-builder' ) )
 			: sprintf( '[%s id="%d"]', self::TAG, $form_id );
 	}
 
@@ -59,7 +59,7 @@ class Shortcode {
 			array(
 				'id'          => 0,
 				'display'     => 'inline',
-				'button_text' => __( 'Open form', 'mdcodeworks-form-builder' ),
+				'button_text' => __( 'Open form', 'md-codeworks-form-builder' ),
 				'title'       => '',
 				'modal_title' => '',
 				'show_title'  => 'yes',
@@ -71,7 +71,7 @@ class Shortcode {
 		$form_id = absint( $atts['id'] );
 		if ( ! $form_id || CPT::POST_TYPE !== get_post_type( $form_id ) || 'publish' !== get_post_status( $form_id ) ) {
 			return current_user_can( 'edit_posts' )
-				? '<div class="mdcwfb-notice">' . esc_html__( 'MD Codeworks - Form Builder: choose a published form.', 'mdcodeworks-form-builder' ) . '</div>'
+				? '<div class="mdcwfb-notice">' . esc_html__( 'MD Codeworks - Form Builder: choose a published form.', 'md-codeworks-form-builder' ) . '</div>'
 				: '';
 		}
 
@@ -88,6 +88,6 @@ class Shortcode {
 			'formConfig'  => CPT::public_config( CPT::get_config( $form_id ) ),
 		);
 
-		return '<div class="mdcwfb-root" data-config="' . esc_attr( (string) wp_json_encode( $data ) ) . '"><noscript>' . esc_html__( 'Please enable JavaScript to use this form.', 'mdcodeworks-form-builder' ) . '</noscript></div>';
+		return '<div class="mdcwfb-root" data-config="' . esc_attr( (string) wp_json_encode( $data ) ) . '"><noscript>' . esc_html__( 'Please enable JavaScript to use this form.', 'md-codeworks-form-builder' ) . '</noscript></div>';
 	}
 }

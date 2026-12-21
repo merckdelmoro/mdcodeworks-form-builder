@@ -1,0 +1,2 @@
+# LF everywhere, so the plugin zip is the same whichever computer builds it.
+* text=auto eol=lf

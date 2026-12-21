@@ -1,14 +1,49 @@
 # HANDOFF: MD Codeworks - Form Builder 3.0.0
 
-Last updated: 2026-12-19. Status: **feature-complete, tested locally, ready for WordPress.org submission**
-(WordPress.org username confirmed). Not a git repository; nothing committed.
+Last updated: 2026-12-21. Status: **feature-complete, tested locally, ready for WordPress.org submission**
+(WordPress.org username confirmed). Git remote: `github.com/merckdelmoro/mdcodeworks-form-builder` (public).
+
+## 0. Session 2026-12-21: directory review and documentation audit
+
+The slug, folder, main file and text domain changed from `mdcodeworks-form-builder` to
+**`md-codeworks-form-builder`** (owner's decision). The repository name keeps the old spelling. The `mdcwfb`
+prefix, shortcodes, options, table and saved data did not change.
+
+Why: WordPress.org derives the slug from the plugin name, which gives `md-codeworks-form-builder`. Its upload
+scan would have listed a text domain mismatch for every translated string. Local checks passed only because
+they used the folder name as the slug.
+
+Also fixed:
+
+- `Requires at least` 6.5 to 6.6: the build depends on `react-jsx-runtime`, which WordPress 6.5 does not have,
+  so forms and the builder would not have loaded there.
+- `Plugin URI` pointed to a WordPress.org page that does not exist yet; it is now the GitHub repository.
+- `uninstall.php` left forms in the Trash behind (`post_status` `any` skips them).
+- The date help text in the builder showed `2027–03–31` with en dashes, a format the field rejects.
+- `tools/plugin-zip.mjs` stops when the version numbers disagree.
+- `.gitattributes` forces LF, so the zip does not depend on the computer that builds it.
+- Documentation: legacy forms are converted, not copied; uploaded files get a random prefix, not a random name;
+  setting names, field options and reCAPTCHA disclosure now match the code.
+
+Sites that installed a 3.0.0 zip built before this change have the plugin in the old folder. Deactivate that
+copy before activating the new one: both define the same constants and classes. Data is shared, so nothing is
+lost, but do not delete the old copy while the "Delete all forms..." setting is on.
+
+Verified on 2026-12-21 with the final zip installed on the test site: Plugin Check 2.2.0 reports no errors in
+all four runs (default, experimental with all categories, runtime, and the options WordPress.org uses at
+upload). In headless Chrome: the form renders and shows step validation, an empty submission returns 422, a
+valid one is saved, the builder loads and accepts a new field, Entries and Settings open. The uninstall query
+finds a trashed form. Not re-run: a full uninstall, the legacy import, uploads, Elementor, WordPress 6.6 itself.
+
+On the test site the old folder `mdcodeworks-form-builder` is still installed but inactive.
+Merged into `main`.
 
 ## 1. Objective and requirements
 
 Starting point: "Merck React Form Builder for Elementor" 2.2.0 (slug `merck-react-form-builder`). Requested:
 
 1. Analyze the plugin.
-2. Rename to **MD Codeworks - Form Builder**; slug and text domain `mdcodeworks-form-builder`.
+2. Rename to **MD Codeworks - Form Builder**; slug and text domain (since 2026-12-21) `md-codeworks-form-builder`.
 3. Add **Date**, **Time** and **Calendar** fields.
 4. Redesign admin and front end.
 5. Generate WordPress.org icon, banner and demo screenshots.
@@ -23,8 +58,8 @@ All eight items are done.
 
 - **Rename and restructure**: new main file, `MDCWFB` namespace and prefixes everywhere (details in
   docs/DEVELOPMENT.md). Trademarks ("Merck", "for Elementor") removed from the name. Version 3.0.0.
-- **Legacy migration**: on activation, `merck_form` posts and `{prefix}merck_rfb_entries` rows are copied once
-  into the new post type and table; `[merck_form]` keeps working after an import.
+- **Legacy migration**: on activation, `merck_form` posts are converted to
+  `mdcwfb_form` (same IDs) and `{prefix}merck_rfb_entries` rows are copied into the new table, once; `[merck_form]` keeps working after an import.
 - **New fields**: Date (native picker), Time (slot list or native input), Calendar (inline month grid with
   keyboard support). Rules: earliest/latest date (`today`, `+N`, `-N`, `YYYY-MM-DD`, site timezone), block
   weekends, blocked dates, earliest/latest time, step in minutes. Rules run in the browser
@@ -40,16 +75,17 @@ All eight items are done.
   "Remove the saved secret key" checkbox clears it). One-time migration `Installer::move_recaptcha_keys()`
   moves existing per-form keys (and legacy-plugin keys) into the settings.
 - **Security fixes** over the original: recipients and reCAPTCHA secret no longer printed in pages; private
-  uploads with random names, `.htaccess` deny and a nonce+capability download handler; server-side validation
+  uploads with random-prefixed names, `.htaccess` deny and a nonce+capability download handler; server-side validation
   per field type; CSV formula-injection guard; nonces and capability checks on every handler.
 - **WordPress.org assets** in `.wordpress-org/` (icon SVG/128/256, banners 772×250 and 1544×500,
   screenshots 1–8 matching readme captions), generated by `npm run assets`.
 - **Docs**: `readme.txt`, `docs/USER-GUIDE.md`, `docs/DEVELOPMENT.md`, `docs/WPORG-SUBMISSION.md`, this file.
-- **Release zip**: `dist/mdcodeworks-form-builder.zip` (40 files, about 287 KB), built after all changes.
+- **Release zip**: `dist/md-codeworks-form-builder.zip` (40 files, about 283 KB), git-ignored; rebuild with
+  `npm run plugin-zip`.
 
 ## 3. Files
 
-Created: `mdcodeworks-form-builder.php`, `includes/class-{installer,fields,uploads,submission,shortcode,settings}.php`,
+Created: `md-codeworks-form-builder.php`, `includes/class-{installer,fields,uploads,submission,shortcode,settings}.php`,
 `includes/integrations/class-elementor.php`, `includes/integrations/class-elementor-widgets.php`,
 `assets/js/admin-ui.js`, `src/shared/rules.js`, `src/frontend/{form,fields,icons}.jsx`,
 `src/frontend/style.scss`, `src/admin/{model.js,field-editor.jsx,style.scss}`, `tools/plugin-zip.mjs`,
@@ -78,7 +114,7 @@ may be cleared by the OS; the original 2.2.0 release is the authoritative copy.
 
 ## 5. Dependencies and configuration
 
-- Runtime: WordPress 6.5+, PHP 7.4+ (tested on WordPress 7.2, PHP 8.4). No PHP dependencies.
+- Runtime: WordPress 6.6+, PHP 7.4+ (tested on WordPress 7.2, PHP 8.4). No PHP dependencies.
 - Dev: Node 22+, `@wordpress/scripts` 38, `@wordpress/components` 45, `@wordpress/element`, `@wordpress/i18n`,
   `adm-zip` (zip tool), `puppeteer-core` 26 (asset renderer; uses installed Chrome/Edge or `CHROME_PATH`).
 - Asset renderer env vars (optional): `MDCWFB_SITE`, `MDCWFB_USER`, `MDCWFB_PASS`; otherwise reads
@@ -96,6 +132,8 @@ may be cleared by the OS; the original 2.2.0 release is the authoritative copy.
   saved and the form turns it on. Disclosed in readme "External services".
 
 ## 7. Tests performed (actual results)
+
+These ran on 2026-12-19, before the slug change. Section 0 lists what was re-run on 2026-12-21.
 
 On the local Studio site (section 11), plugin installed **from the final zip**:
 
@@ -128,8 +166,8 @@ review, browsers other than Chrome.
 
 - WordPress.org username `merckdelmoro` (`Contributors`, `Author`, `Author URI`) **confirmed by the owner on 2026-12-19**.
   Donate link (paypal.me/MDelMoro) carried over from the original plugin; not separately confirmed.
-- JS lint: 77 remaining (59 errors, 18 warnings), all style rules: JSDoc param types, translator-comment
-  placement, `no-console` in the tools script, `no-nested-ternary`, `no-alert` (confirm dialog). No functional
+- JS lint (`npm run lint:js`, which covers `src/` only): 74 remaining (56 errors, 18 warnings), all style rules: JSDoc param types, translator-comment
+  placement, `no-nested-ternary`, `no-alert` (confirm dialog). No functional
   rule failures. SCSS lint: 5 (line length, `clip` in the screen-reader-only class).
 - Private uploads on **Nginx** need a server rule (documented in readme FAQ).
 - Forms that used **different** reCAPTCHA key pairs before 3.0.0 now share the first pair found.
@@ -145,7 +183,7 @@ Nothing requested is unfinished. The WordPress.org submission itself is the owne
 
 1. Optionally confirm the donate link (section 8).
 2. Optionally test with Elementor installed and with a real SMTP mailer.
-3. Submit `dist/mdcodeworks-form-builder.zip` at https://wordpress.org/plugins/developers/add/.
+3. Submit `dist/md-codeworks-form-builder.zip` at https://wordpress.org/plugins/developers/add/.
 4. After approval: SVN `trunk/`, `tags/3.0.0`, `.wordpress-org/*` into `assets/` (commands in docs/WPORG-SUBMISSION.md).
 5. Optional: delete the Studio test site when no longer needed (it is throwaway).
 
@@ -164,7 +202,7 @@ PHP 8.4, debug log on). Login in `docs/testing/test-site.local.txt`. Demo conten
 
 ```powershell
 $studio = "$env:LOCALAPPDATA\studio_app\bin\studio.bat"
-& $studio wp --path "C:\Users\merck\Studio\mdcwfb-test" plugin check mdcodeworks-form-builder
+& $studio wp --path "C:\Users\merck\Studio\mdcwfb-test" plugin check md-codeworks-form-builder
 ```
 
 Install a new zip on the test site: copy it into the site folder, then
@@ -177,4 +215,4 @@ Install a new zip on the test site: copy it into the site folder, then
 - Date/time rules are duplicated in `src/shared/rules.js` and `includes/class-fields.php`; change both together.
 - Admin CSS depends on the front-end CSS (Preview tab); keep admin selectors scoped under `.mdcwfb-wrap`.
 - After changing `src/`, run `npm run build` and rebuild the zip; `build/` is shipped.
-- Re-run all three Plugin Check commands on the plugin installed from the zip before any release.
+- Re-run all four Plugin Check commands (docs/DEVELOPMENT.md) on the plugin installed from the zip before any release.

@@ -9,10 +9,10 @@ export const FIELD_TYPES = window.MDCWFBAdmin?.fieldTypes || {
 };
 
 export const GROUPS = [
-	{ id: 'basic', label: __( 'Basic', 'mdcodeworks-form-builder' ) },
-	{ id: 'choice', label: __( 'Choices', 'mdcodeworks-form-builder' ) },
-	{ id: 'datetime', label: __( 'Date & time', 'mdcodeworks-form-builder' ) },
-	{ id: 'advanced', label: __( 'Advanced', 'mdcodeworks-form-builder' ) },
+	{ id: 'basic', label: __( 'Basic', 'md-codeworks-form-builder' ) },
+	{ id: 'choice', label: __( 'Choices', 'md-codeworks-form-builder' ) },
+	{ id: 'datetime', label: __( 'Date & time', 'md-codeworks-form-builder' ) },
+	{ id: 'advanced', label: __( 'Advanced', 'md-codeworks-form-builder' ) },
 ];
 
 export const TYPE_ICONS = {
@@ -32,14 +32,14 @@ export const TYPE_ICONS = {
 };
 
 export const OPERATORS = [
-	{ value: 'equals', label: __( 'is', 'mdcodeworks-form-builder' ) },
-	{ value: 'not_equals', label: __( 'is not', 'mdcodeworks-form-builder' ) },
-	{ value: 'contains', label: __( 'contains', 'mdcodeworks-form-builder' ) },
+	{ value: 'equals', label: __( 'is', 'md-codeworks-form-builder' ) },
+	{ value: 'not_equals', label: __( 'is not', 'md-codeworks-form-builder' ) },
+	{ value: 'contains', label: __( 'contains', 'md-codeworks-form-builder' ) },
 	{
 		value: 'not_empty',
-		label: __( 'is filled in', 'mdcodeworks-form-builder' ),
+		label: __( 'is filled in', 'md-codeworks-form-builder' ),
 	},
-	{ value: 'empty', label: __( 'is empty', 'mdcodeworks-form-builder' ) },
+	{ value: 'empty', label: __( 'is empty', 'md-codeworks-form-builder' ) },
 ];
 
 export const CHOICE_TYPES = [ 'select', 'radio', 'checkbox' ];
@@ -79,7 +79,7 @@ export function slugify( value ) {
 function defaultLabel( type ) {
 	return (
 		FIELD_TYPES[ type ]?.label ||
-		__( 'New field', 'mdcodeworks-form-builder' )
+		__( 'New field', 'md-codeworks-form-builder' )
 	);
 }
 
@@ -114,9 +114,9 @@ export function createField( type, taken = [] ) {
 		timeStep: 30,
 		options: CHOICE_TYPES.includes( type )
 			? [
-					__( 'Option 1', 'mdcodeworks-form-builder' ),
-					__( 'Option 2', 'mdcodeworks-form-builder' ),
-					__( 'Option 3', 'mdcodeworks-form-builder' ),
+					__( 'Option 1', 'md-codeworks-form-builder' ),
+					__( 'Option 2', 'md-codeworks-form-builder' ),
+					__( 'Option 3', 'md-codeworks-form-builder' ),
 				]
 			: [],
 		conditions: [],
@@ -125,7 +125,7 @@ export function createField( type, taken = [] ) {
 				? [
 						{
 							...createField( 'text' ),
-							label: __( 'Item', 'mdcodeworks-form-builder' ),
+							label: __( 'Item', 'md-codeworks-form-builder' ),
 							name: 'item',
 						},
 					]

@@ -186,7 +186,7 @@ class Installer {
 		global $wpdb;
 		printf(
 			'<div class="notice notice-error"><p>%s %s</p></div>',
-			esc_html__( 'MD Codeworks - Form Builder could not create its database table, so form entries cannot be saved. Please check that the database user may create tables.', 'mdcodeworks-form-builder' ),
+			esc_html__( 'MD Codeworks - Form Builder could not create its database table, so form entries cannot be saved. Please check that the database user may create tables.', 'md-codeworks-form-builder' ),
 			$wpdb->last_error ? '<code>' . esc_html( $wpdb->last_error ) . '</code>' : ''
 		);
 	}

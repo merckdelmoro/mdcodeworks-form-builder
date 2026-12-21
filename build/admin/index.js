@@ -251,41 +251,41 @@ function validateValue(field, value, label, locale) {
   const empty = Array.isArray(value) ? value.length === 0 : String(value ?? '').trim() === '';
   if (empty) {
     /* translators: %s: field label. */
-    return field.required ? (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s is required.', 'mdcodeworks-form-builder'), label) : '';
+    return field.required ? (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s is required.', 'md-codeworks-form-builder'), label) : '';
   }
   switch (field.type) {
     case 'email':
       /* translators: %s: field label. */
-      return EMAIL.test(String(value)) ? '' : (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s must be a valid email address.', 'mdcodeworks-form-builder'), label);
+      return EMAIL.test(String(value)) ? '' : (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s must be a valid email address.', 'md-codeworks-form-builder'), label);
     case 'number':
       /* translators: %s: field label. */
-      return Number.isFinite(Number(value)) ? '' : (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s must be a number.', 'mdcodeworks-form-builder'), label);
+      return Number.isFinite(Number(value)) ? '' : (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s must be a number.', 'md-codeworks-form-builder'), label);
     case 'file':
       return value.length > Math.max(1, field.multiple ? field.maxFiles : 1) ? /* translators: %s: field label. */
-      (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Too many files for %s.', 'mdcodeworks-form-builder'), label) : '';
+      (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Too many files for %s.', 'md-codeworks-form-builder'), label) : '';
     case 'date':
     case 'calendar':
       {
         if (!parseIsoDate(value)) {
           /* translators: %s: field label. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s must be a valid date.', 'mdcodeworks-form-builder'), label);
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s must be a valid date.', 'md-codeworks-form-builder'), label);
         }
         const reason = dateBlockReason(field, value);
         if (reason === 'min') {
           /* translators: 1: field label, 2: earliest date. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be on or after %2$s.', 'mdcodeworks-form-builder'), label, formatDate(resolveDateRule(field.minDate), locale));
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be on or after %2$s.', 'md-codeworks-form-builder'), label, formatDate(resolveDateRule(field.minDate), locale));
         }
         if (reason === 'max') {
           /* translators: 1: field label, 2: latest date. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be on or before %2$s.', 'mdcodeworks-form-builder'), label, formatDate(resolveDateRule(field.maxDate), locale));
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be on or before %2$s.', 'md-codeworks-form-builder'), label, formatDate(resolveDateRule(field.maxDate), locale));
         }
         if (reason === 'weekend') {
           /* translators: %s: field label. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s cannot be on a weekend.', 'mdcodeworks-form-builder'), label);
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s cannot be on a weekend.', 'md-codeworks-form-builder'), label);
         }
         if (reason === 'blocked') {
           /* translators: %s: field label. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('The chosen date for %s is not available.', 'mdcodeworks-form-builder'), label);
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('The chosen date for %s is not available.', 'md-codeworks-form-builder'), label);
         }
         return '';
       }
@@ -294,22 +294,22 @@ function validateValue(field, value, label, locale) {
         const minutes = parseTime(value);
         if (minutes === null) {
           /* translators: %s: field label. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s must be a valid time.', 'mdcodeworks-form-builder'), label);
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s must be a valid time.', 'md-codeworks-form-builder'), label);
         }
         const min = parseTime(field.minTime);
         const max = parseTime(field.maxTime);
         if (min !== null && minutes < min) {
           /* translators: 1: field label, 2: earliest time. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be at or after %2$s.', 'mdcodeworks-form-builder'), label, formatTime(field.minTime, locale));
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be at or after %2$s.', 'md-codeworks-form-builder'), label, formatTime(field.minTime, locale));
         }
         if (max !== null && minutes > max) {
           /* translators: 1: field label, 2: latest time. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be at or before %2$s.', 'mdcodeworks-form-builder'), label, formatTime(field.maxTime, locale));
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be at or before %2$s.', 'md-codeworks-form-builder'), label, formatTime(field.maxTime, locale));
         }
         const step = Math.max(1, Number(field.timeStep) || 1);
         if (step > 1 && (minutes - (min ?? 0)) % step !== 0) {
           /* translators: 1: field label, 2: number of minutes. */
-          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be in steps of %2$d minutes.', 'mdcodeworks-form-builder'), label, step);
+          return (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s must be in steps of %2$d minutes.', 'md-codeworks-form-builder'), label, step);
         }
         return '';
       }
@@ -346,7 +346,7 @@ function validateField(field, value, values, locale) {
         continue;
       }
       /* translators: 1: repeater label, 2: row number, 3: sub-field label. */
-      const subLabel = (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s (row %2$d): %3$s', 'mdcodeworks-form-builder'), label, i + 1, sub.label || sub.name);
+      const subLabel = (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s (row %2$d): %3$s', 'md-codeworks-form-builder'), label, i + 1, sub.label || sub.name);
       const subMessage = validateValue(sub, rows[i][sub.name], subLabel, locale);
       if (subMessage) {
         return subMessage;
@@ -562,7 +562,7 @@ function Calendar({
         className: "mdcwfb-calendar__nav",
         onClick: () => shiftMonth(-1),
         disabled: !!prevDisabled,
-        "aria-label": (0,external_wp_i18n_namespaceObject.__)('Previous month', 'mdcodeworks-form-builder'),
+        "aria-label": (0,external_wp_i18n_namespaceObject.__)('Previous month', 'md-codeworks-form-builder'),
         children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
           name: "chevronLeft"
         })
@@ -575,7 +575,7 @@ function Calendar({
         className: "mdcwfb-calendar__nav",
         onClick: () => shiftMonth(1),
         disabled: !!nextDisabled,
-        "aria-label": (0,external_wp_i18n_namespaceObject.__)('Next month', 'mdcodeworks-form-builder'),
+        "aria-label": (0,external_wp_i18n_namespaceObject.__)('Next month', 'md-codeworks-form-builder'),
         children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
           name: "chevronRight"
         })
@@ -638,12 +638,12 @@ function Calendar({
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         children: value ? formatDate(value, locale, {
           dateStyle: 'full'
-        }) : (0,external_wp_i18n_namespaceObject.__)('No date selected', 'mdcodeworks-form-builder')
+        }) : (0,external_wp_i18n_namespaceObject.__)('No date selected', 'md-codeworks-form-builder')
       }), value && !field.required && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("button", {
         type: "button",
         className: "mdcwfb-link",
         onClick: () => onChange(''),
-        children: (0,external_wp_i18n_namespaceObject.__)('Clear', 'mdcodeworks-form-builder')
+        children: (0,external_wp_i18n_namespaceObject.__)('Clear', 'md-codeworks-form-builder')
       })]
     })]
   });
@@ -705,11 +705,11 @@ function FileInput({
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("span", {
         className: "mdcwfb-dropzone__text",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("strong", {
-          children: (0,external_wp_i18n_namespaceObject.__)('Choose a file', 'mdcodeworks-form-builder')
-        }), ' ', (0,external_wp_i18n_namespaceObject.__)('or drag it here', 'mdcodeworks-form-builder')]
+          children: (0,external_wp_i18n_namespaceObject.__)('Choose a file', 'md-codeworks-form-builder')
+        }), ' ', (0,external_wp_i18n_namespaceObject.__)('or drag it here', 'md-codeworks-form-builder')]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("span", {
         className: "mdcwfb-dropzone__hint",
-        children: [types.length ? types.join(', ').toUpperCase() : '', types.length && max > 1 ? ' · ' : '', max > 1 ? (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('up to %d file', 'up to %d files', max, 'mdcodeworks-form-builder'), max) : '']
+        children: [types.length ? types.join(', ').toUpperCase() : '', types.length && max > 1 ? ' · ' : '', max > 1 ? (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('up to %d file', 'up to %d files', max, 'md-codeworks-form-builder'), max) : '']
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("input", {
         ref: inputRef,
         id: id,
@@ -739,7 +739,7 @@ function FileInput({
           className: "mdcwfb-icon-button",
           onClick: () => onChange(files.filter((_, i) => i !== index))
           /* translators: %s: file name. */,
-          "aria-label": (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Remove %s', 'mdcodeworks-form-builder'), file.name),
+          "aria-label": (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Remove %s', 'md-codeworks-form-builder'), file.name),
           children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
             name: "close"
           })
@@ -801,7 +801,7 @@ function Input({
           placeholder: undefined,
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("option", {
             value: "",
-            children: field.placeholder || (0,external_wp_i18n_namespaceObject.__)('Select an option', 'mdcodeworks-form-builder')
+            children: field.placeholder || (0,external_wp_i18n_namespaceObject.__)('Select an option', 'md-codeworks-form-builder')
           }), options.map(option => /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("option", {
             value: option,
             children: option
@@ -875,7 +875,7 @@ function Input({
               placeholder: undefined,
               children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("option", {
                 value: "",
-                children: field.placeholder || (0,external_wp_i18n_namespaceObject.__)('Select a time', 'mdcodeworks-form-builder')
+                children: field.placeholder || (0,external_wp_i18n_namespaceObject.__)('Select a time', 'md-codeworks-form-builder')
               }), timeSlots(field).map(slot => /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("option", {
                 value: slot,
                 children: formatTime(slot, locale)
@@ -973,13 +973,13 @@ function Repeater({
         className: "mdcwfb-repeater__head",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
           className: "mdcwfb-repeater__badge",
-          children: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('#%d', 'mdcodeworks-form-builder'), index + 1)
+          children: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('#%d', 'md-codeworks-form-builder'), index + 1)
         }), rows.length > 1 && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("button", {
           type: "button",
           className: "mdcwfb-icon-button",
           onClick: () => onChange(rows.filter((_, i) => i !== index))
           /* translators: %d: row number. */,
-          "aria-label": (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Remove row %d', 'mdcodeworks-form-builder'), index + 1),
+          "aria-label": (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Remove row %d', 'md-codeworks-form-builder'), index + 1),
           children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
             name: "trash"
           })
@@ -1002,7 +1002,7 @@ function Repeater({
       onClick: () => onChange([...rows, {}]),
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
         name: "plus"
-      }), (0,external_wp_i18n_namespaceObject.__)('Add another', 'mdcodeworks-form-builder')]
+      }), (0,external_wp_i18n_namespaceObject.__)('Add another', 'md-codeworks-form-builder')]
     })]
   });
 }
@@ -1187,7 +1187,7 @@ function Progress({
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
       className: "mdcwfb-sr-only",
       "aria-live": "polite",
-      children: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Step %1$d of %2$d: %3$s', 'mdcodeworks-form-builder'), index + 1, steps.length, steps[index]?.title || '')
+      children: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Step %1$d of %2$d: %3$s', 'md-codeworks-form-builder'), index + 1, steps.length, steps[index]?.title || '')
     })]
   });
 }
@@ -1298,14 +1298,14 @@ function FormView({
     if (preview) {
       setStatus({
         type: 'success',
-        message: (0,external_wp_i18n_namespaceObject.__)('Preview only: nothing was sent.', 'mdcodeworks-form-builder')
+        message: (0,external_wp_i18n_namespaceObject.__)('Preview only: nothing was sent.', 'md-codeworks-form-builder')
       });
       return;
     }
     if (settings.enableRecaptcha && !token) {
       setStatus({
         type: 'error',
-        message: (0,external_wp_i18n_namespaceObject.__)('Please confirm that you are not a robot.', 'mdcodeworks-form-builder')
+        message: (0,external_wp_i18n_namespaceObject.__)('Please confirm that you are not a robot.', 'md-codeworks-form-builder')
       });
       return;
     }
@@ -1344,7 +1344,7 @@ function FormView({
         }
         setStatus({
           type: 'error',
-          message: result.data?.message || (0,external_wp_i18n_namespaceObject.__)('Something went wrong. Please try again.', 'mdcodeworks-form-builder')
+          message: result.data?.message || (0,external_wp_i18n_namespaceObject.__)('Something went wrong. Please try again.', 'md-codeworks-form-builder')
         });
         window.grecaptcha?.reset?.();
         setToken('');
@@ -1359,7 +1359,7 @@ function FormView({
     } catch {
       setStatus({
         type: 'error',
-        message: (0,external_wp_i18n_namespaceObject.__)('Network error. Please check your connection and try again.', 'mdcodeworks-form-builder')
+        message: (0,external_wp_i18n_namespaceObject.__)('Network error. Please check your connection and try again.', 'md-codeworks-form-builder')
       });
     } finally {
       setSending(false);
@@ -1382,14 +1382,14 @@ function FormView({
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
         className: "mdcwfb-title",
         id: headingId,
-        children: (0,external_wp_i18n_namespaceObject.__)('Thank you!', 'mdcodeworks-form-builder')
+        children: (0,external_wp_i18n_namespaceObject.__)('Thank you!', 'md-codeworks-form-builder')
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
         children: status.message
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("button", {
         type: "button",
         className: "mdcwfb-button mdcwfb-button--ghost",
         onClick: reset,
-        children: (0,external_wp_i18n_namespaceObject.__)('Send another response', 'mdcodeworks-form-builder')
+        children: (0,external_wp_i18n_namespaceObject.__)('Send another response', 'md-codeworks-form-builder')
       })]
     });
   }
@@ -1397,7 +1397,7 @@ function FormView({
     return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)(external_ReactJSXRuntime_namespaceObject.Fragment, {
       children: [title, /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
         className: "mdcwfb-alert",
-        children: (0,external_wp_i18n_namespaceObject.__)('This form has no fields yet.', 'mdcodeworks-form-builder')
+        children: (0,external_wp_i18n_namespaceObject.__)('This form has no fields yet.', 'md-codeworks-form-builder')
       })]
     });
   }
@@ -1425,7 +1425,7 @@ function FormView({
         "aria-hidden": "true",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("label", {
           htmlFor: `${uid}-hp`,
-          children: (0,external_wp_i18n_namespaceObject.__)('Leave this field empty', 'mdcodeworks-form-builder')
+          children: (0,external_wp_i18n_namespaceObject.__)('Leave this field empty', 'md-codeworks-form-builder')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("input", {
           id: `${uid}-hp`,
           type: "text",
@@ -1453,7 +1453,7 @@ function FormView({
           onClick: () => setIndex(i => Math.max(0, i - 1)),
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
             name: "arrowLeft"
-          }), (0,external_wp_i18n_namespaceObject.__)('Back', 'mdcodeworks-form-builder')]
+          }), (0,external_wp_i18n_namespaceObject.__)('Back', 'md-codeworks-form-builder')]
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("button", {
           type: "submit",
           className: "mdcwfb-button mdcwfb-button--primary",
@@ -1462,7 +1462,7 @@ function FormView({
           children: [sending && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
             className: "mdcwfb-spinner",
             "aria-hidden": "true"
-          }), isLast && (sending ? (0,external_wp_i18n_namespaceObject.__)('Sending…', 'mdcodeworks-form-builder') : settings.submitText || (0,external_wp_i18n_namespaceObject.__)('Submit', 'mdcodeworks-form-builder')), !isLast && (0,external_wp_i18n_namespaceObject.__)('Continue', 'mdcodeworks-form-builder'), !sending && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
+          }), isLast && (sending ? (0,external_wp_i18n_namespaceObject.__)('Sending…', 'md-codeworks-form-builder') : settings.submitText || (0,external_wp_i18n_namespaceObject.__)('Submit', 'md-codeworks-form-builder')), !isLast && (0,external_wp_i18n_namespaceObject.__)('Continue', 'md-codeworks-form-builder'), !sending && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
             name: isLast ? 'send' : 'arrowRight'
           })]
         })]
@@ -1548,7 +1548,7 @@ function Popup({
       className: "mdcwfb-button mdcwfb-button--primary mdcwfb-trigger",
       "aria-haspopup": "dialog",
       onClick: () => setOpen(true),
-      children: data.buttonText || __('Open form', 'mdcodeworks-form-builder')
+      children: data.buttonText || __('Open form', 'md-codeworks-form-builder')
     }), open && createPortal(/*#__PURE__*/_jsx("div", {
       className: "mdcwfb-root mdcwfb-overlay",
       role: "presentation",
@@ -1564,7 +1564,7 @@ function Popup({
           type: "button",
           className: "mdcwfb-icon-button mdcwfb-modal__close",
           onClick: () => setOpen(false),
-          "aria-label": __('Close', 'mdcodeworks-form-builder'),
+          "aria-label": __('Close', 'md-codeworks-form-builder'),
           children: /*#__PURE__*/_jsx(form_Icon, {
             name: "close"
           })
@@ -1620,16 +1620,16 @@ const FIELD_TYPES = window.MDCWFBAdmin?.fieldTypes || {
 };
 const GROUPS = [{
   id: 'basic',
-  label: (0,external_wp_i18n_namespaceObject.__)('Basic', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('Basic', 'md-codeworks-form-builder')
 }, {
   id: 'choice',
-  label: (0,external_wp_i18n_namespaceObject.__)('Choices', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('Choices', 'md-codeworks-form-builder')
 }, {
   id: 'datetime',
-  label: (0,external_wp_i18n_namespaceObject.__)('Date & time', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('Date & time', 'md-codeworks-form-builder')
 }, {
   id: 'advanced',
-  label: (0,external_wp_i18n_namespaceObject.__)('Advanced', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('Advanced', 'md-codeworks-form-builder')
 }];
 const TYPE_ICONS = {
   text: 'editor-textcolor',
@@ -1648,19 +1648,19 @@ const TYPE_ICONS = {
 };
 const OPERATORS = [{
   value: 'equals',
-  label: (0,external_wp_i18n_namespaceObject.__)('is', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('is', 'md-codeworks-form-builder')
 }, {
   value: 'not_equals',
-  label: (0,external_wp_i18n_namespaceObject.__)('is not', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('is not', 'md-codeworks-form-builder')
 }, {
   value: 'contains',
-  label: (0,external_wp_i18n_namespaceObject.__)('contains', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('contains', 'md-codeworks-form-builder')
 }, {
   value: 'not_empty',
-  label: (0,external_wp_i18n_namespaceObject.__)('is filled in', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('is filled in', 'md-codeworks-form-builder')
 }, {
   value: 'empty',
-  label: (0,external_wp_i18n_namespaceObject.__)('is empty', 'mdcodeworks-form-builder')
+  label: (0,external_wp_i18n_namespaceObject.__)('is empty', 'md-codeworks-form-builder')
 }];
 const CHOICE_TYPES = ['select', 'radio', 'checkbox'];
 
@@ -1691,7 +1691,7 @@ function slugify(value) {
  * @return {string} Label.
  */
 function defaultLabel(type) {
-  return FIELD_TYPES[type]?.label || (0,external_wp_i18n_namespaceObject.__)('New field', 'mdcodeworks-form-builder');
+  return FIELD_TYPES[type]?.label || (0,external_wp_i18n_namespaceObject.__)('New field', 'md-codeworks-form-builder');
 }
 
 /**
@@ -1723,11 +1723,11 @@ function createField(type, taken = []) {
     minTime: type === 'time' ? '09:00' : '',
     maxTime: type === 'time' ? '17:00' : '',
     timeStep: 30,
-    options: CHOICE_TYPES.includes(type) ? [(0,external_wp_i18n_namespaceObject.__)('Option 1', 'mdcodeworks-form-builder'), (0,external_wp_i18n_namespaceObject.__)('Option 2', 'mdcodeworks-form-builder'), (0,external_wp_i18n_namespaceObject.__)('Option 3', 'mdcodeworks-form-builder')] : [],
+    options: CHOICE_TYPES.includes(type) ? [(0,external_wp_i18n_namespaceObject.__)('Option 1', 'md-codeworks-form-builder'), (0,external_wp_i18n_namespaceObject.__)('Option 2', 'md-codeworks-form-builder'), (0,external_wp_i18n_namespaceObject.__)('Option 3', 'md-codeworks-form-builder')] : [],
     conditions: [],
     subFields: type === 'repeater' ? [{
       ...createField('text'),
-      label: (0,external_wp_i18n_namespaceObject.__)('Item', 'mdcodeworks-form-builder'),
+      label: (0,external_wp_i18n_namespaceObject.__)('Item', 'md-codeworks-form-builder'),
       name: 'item'
     }] : []
   };
@@ -1846,16 +1846,16 @@ function DateRule({
 }) {
   const presets = [{
     value: '',
-    label: (0,external_wp_i18n_namespaceObject.__)('Any', 'mdcodeworks-form-builder')
+    label: (0,external_wp_i18n_namespaceObject.__)('Any', 'md-codeworks-form-builder')
   }, {
     value: 'today',
-    label: (0,external_wp_i18n_namespaceObject.__)('Today', 'mdcodeworks-form-builder')
+    label: (0,external_wp_i18n_namespaceObject.__)('Today', 'md-codeworks-form-builder')
   }, {
     value: '+1',
-    label: (0,external_wp_i18n_namespaceObject.__)('Tomorrow', 'mdcodeworks-form-builder')
+    label: (0,external_wp_i18n_namespaceObject.__)('Tomorrow', 'md-codeworks-form-builder')
   }, {
     value: '+30',
-    label: (0,external_wp_i18n_namespaceObject.__)('In 30 days', 'mdcodeworks-form-builder')
+    label: (0,external_wp_i18n_namespaceObject.__)('In 30 days', 'md-codeworks-form-builder')
   }];
   const resolved = resolveDateRule(value);
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
@@ -1865,10 +1865,11 @@ function DateRule({
       __next40pxDefaultSize: true,
       label: label,
       value: value || '',
-      placeholder: (0,external_wp_i18n_namespaceObject.__)('Any date', 'mdcodeworks-form-builder'),
+      placeholder: (0,external_wp_i18n_namespaceObject.__)('Any date', 'md-codeworks-form-builder'),
       onChange: next => onChange(next.trim()),
       help: resolved ? /* translators: %s: a date. */
-      (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Currently %s', 'mdcodeworks-form-builder'), formatDate(resolved)) : (0,external_wp_i18n_namespaceObject.__)('today, +7 (days from today), or a date like 2027–03–31', 'mdcodeworks-form-builder')
+      (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Currently %s', 'md-codeworks-form-builder'), formatDate(resolved)) : (0,external_wp_i18n_namespaceObject.sprintf)(/* translators: %s: an example date such as 2027-03-31. */
+      (0,external_wp_i18n_namespaceObject.__)('today, +7 (days from today), or a date like %s', 'md-codeworks-form-builder'), '2027-03-31')
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("div", {
       className: "mdcwfb-chips",
       children: presets.map(preset => /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("button", {
@@ -1904,14 +1905,14 @@ function Conditions({
   if (!sources.length) {
     return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
       className: "mdcwfb-muted",
-      children: (0,external_wp_i18n_namespaceObject.__)('Add another field first: conditions compare this field with other fields.', 'mdcodeworks-form-builder')
+      children: (0,external_wp_i18n_namespaceObject.__)('Add another field first: conditions compare this field with other fields.', 'md-codeworks-form-builder')
     });
   }
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
     className: "mdcwfb-conditions",
     children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
       className: "mdcwfb-muted",
-      children: conditions.length ? (0,external_wp_i18n_namespaceObject.__)('Show this field only when all of these are true:', 'mdcodeworks-form-builder') : (0,external_wp_i18n_namespaceObject.__)('This field is always shown.', 'mdcodeworks-form-builder')
+      children: conditions.length ? (0,external_wp_i18n_namespaceObject.__)('Show this field only when all of these are true:', 'md-codeworks-form-builder') : (0,external_wp_i18n_namespaceObject.__)('This field is always shown.', 'md-codeworks-form-builder')
     }), conditions.map((condition, index) => {
       const source = sources.find(s => s.name === condition.field);
       const needsValue = !['empty', 'not_empty'].includes(condition.operator);
@@ -1920,12 +1921,12 @@ function Conditions({
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.SelectControl, {
           __nextHasNoMarginBottom: true,
           __next40pxDefaultSize: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Field', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Field', 'md-codeworks-form-builder'),
           hideLabelFromVision: true,
           value: condition.field,
           options: [{
             value: '',
-            label: (0,external_wp_i18n_namespaceObject.__)('Choose a field', 'mdcodeworks-form-builder')
+            label: (0,external_wp_i18n_namespaceObject.__)('Choose a field', 'md-codeworks-form-builder')
           }, ...sources.map(s => ({
             value: s.name,
             label: s.label || s.name
@@ -1936,7 +1937,7 @@ function Conditions({
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.SelectControl, {
           __nextHasNoMarginBottom: true,
           __next40pxDefaultSize: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Rule', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Rule', 'md-codeworks-form-builder'),
           hideLabelFromVision: true,
           value: condition.operator,
           options: OPERATORS,
@@ -1946,7 +1947,7 @@ function Conditions({
         }), needsValue && source && CHOICE_TYPES.includes(source.type) && source.type !== 'checkbox' ? /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.SelectControl, {
           __nextHasNoMarginBottom: true,
           __next40pxDefaultSize: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Value', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Value', 'md-codeworks-form-builder'),
           hideLabelFromVision: true,
           value: condition.value,
           options: [{
@@ -1962,17 +1963,17 @@ function Conditions({
         }) : /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
           __nextHasNoMarginBottom: true,
           __next40pxDefaultSize: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Value', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Value', 'md-codeworks-form-builder'),
           hideLabelFromVision: true,
           disabled: !needsValue,
-          placeholder: needsValue ? (0,external_wp_i18n_namespaceObject.__)('Value', 'mdcodeworks-form-builder') : '',
+          placeholder: needsValue ? (0,external_wp_i18n_namespaceObject.__)('Value', 'md-codeworks-form-builder') : '',
           value: needsValue ? condition.value : '',
           onChange: value => update(index, {
             value
           })
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
           icon: "no-alt",
-          label: (0,external_wp_i18n_namespaceObject.__)('Remove condition', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Remove condition', 'md-codeworks-form-builder'),
           isDestructive: true,
           onClick: () => onChange({
             conditions: conditions.filter((_, i) => i !== index)
@@ -1989,7 +1990,7 @@ function Conditions({
           value: ''
         }]
       }),
-      children: (0,external_wp_i18n_namespaceObject.__)('Add condition', 'mdcodeworks-form-builder')
+      children: (0,external_wp_i18n_namespaceObject.__)('Add condition', 'md-codeworks-form-builder')
     })]
   });
 }
@@ -2037,7 +2038,7 @@ function SubFields({
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
           size: "small",
           icon: "arrow-up-alt2",
-          label: (0,external_wp_i18n_namespaceObject.__)('Move up', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Move up', 'md-codeworks-form-builder'),
           disabled: index === 0,
           onClick: () => onChange({
             subFields: swap(subs, index, index - 1)
@@ -2045,7 +2046,7 @@ function SubFields({
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
           size: "small",
           icon: "arrow-down-alt2",
-          label: (0,external_wp_i18n_namespaceObject.__)('Move down', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Move down', 'md-codeworks-form-builder'),
           disabled: index === subs.length - 1,
           onClick: () => onChange({
             subFields: swap(subs, index, index + 1)
@@ -2054,7 +2055,7 @@ function SubFields({
           size: "small",
           icon: "trash",
           isDestructive: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Delete', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Delete', 'md-codeworks-form-builder'),
           onClick: () => onChange({
             subFields: subs.filter(s => s.id !== sub.id)
           })
@@ -2072,11 +2073,11 @@ function SubFields({
     }, sub.id)), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.SelectControl, {
       __nextHasNoMarginBottom: true,
       __next40pxDefaultSize: true,
-      label: (0,external_wp_i18n_namespaceObject.__)('Add a sub-field', 'mdcodeworks-form-builder'),
+      label: (0,external_wp_i18n_namespaceObject.__)('Add a sub-field', 'md-codeworks-form-builder'),
       value: "",
       options: [{
         value: '',
-        label: (0,external_wp_i18n_namespaceObject.__)('Choose a type…', 'mdcodeworks-form-builder')
+        label: (0,external_wp_i18n_namespaceObject.__)('Choose a type…', 'md-codeworks-form-builder')
       }, ...subTypes.map(([value, t]) => ({
         value,
         label: t.label
@@ -2123,24 +2124,24 @@ function FieldEditor({
   const types = Object.entries(FIELD_TYPES).filter(([, t]) => !isSub || t.sub);
   const hasPlaceholder = !['radio', 'checkbox', 'calendar', 'file', 'repeater'].includes(type);
   const optionsTab = {
-    select: (0,external_wp_i18n_namespaceObject.__)('Options', 'mdcodeworks-form-builder'),
-    radio: (0,external_wp_i18n_namespaceObject.__)('Options', 'mdcodeworks-form-builder'),
-    checkbox: (0,external_wp_i18n_namespaceObject.__)('Options', 'mdcodeworks-form-builder'),
-    date: (0,external_wp_i18n_namespaceObject.__)('Dates', 'mdcodeworks-form-builder'),
-    calendar: (0,external_wp_i18n_namespaceObject.__)('Dates', 'mdcodeworks-form-builder'),
-    time: (0,external_wp_i18n_namespaceObject.__)('Times', 'mdcodeworks-form-builder'),
-    file: (0,external_wp_i18n_namespaceObject.__)('Files', 'mdcodeworks-form-builder'),
-    repeater: (0,external_wp_i18n_namespaceObject.__)('Sub-fields', 'mdcodeworks-form-builder')
+    select: (0,external_wp_i18n_namespaceObject.__)('Options', 'md-codeworks-form-builder'),
+    radio: (0,external_wp_i18n_namespaceObject.__)('Options', 'md-codeworks-form-builder'),
+    checkbox: (0,external_wp_i18n_namespaceObject.__)('Options', 'md-codeworks-form-builder'),
+    date: (0,external_wp_i18n_namespaceObject.__)('Dates', 'md-codeworks-form-builder'),
+    calendar: (0,external_wp_i18n_namespaceObject.__)('Dates', 'md-codeworks-form-builder'),
+    time: (0,external_wp_i18n_namespaceObject.__)('Times', 'md-codeworks-form-builder'),
+    file: (0,external_wp_i18n_namespaceObject.__)('Files', 'md-codeworks-form-builder'),
+    repeater: (0,external_wp_i18n_namespaceObject.__)('Sub-fields', 'md-codeworks-form-builder')
   }[type];
   const tabs = [{
     id: 'general',
-    label: (0,external_wp_i18n_namespaceObject.__)('General', 'mdcodeworks-form-builder')
+    label: (0,external_wp_i18n_namespaceObject.__)('General', 'md-codeworks-form-builder')
   }, optionsTab && {
     id: 'options',
     label: optionsTab
   }, {
     id: 'logic',
-    label: field.conditions?.length ? (0,external_wp_i18n_namespaceObject.sprintf)('%1$s (%2$d)', (0,external_wp_i18n_namespaceObject.__)('Logic', 'mdcodeworks-form-builder'), field.conditions.length) : (0,external_wp_i18n_namespaceObject.__)('Logic', 'mdcodeworks-form-builder')
+    label: field.conditions?.length ? (0,external_wp_i18n_namespaceObject.sprintf)('%1$s (%2$d)', (0,external_wp_i18n_namespaceObject.__)('Logic', 'md-codeworks-form-builder'), field.conditions.length) : (0,external_wp_i18n_namespaceObject.__)('Logic', 'md-codeworks-form-builder')
   }].filter(Boolean);
   const activeTab = tabs.some(t => t.id === tab) ? tab : 'general';
   const duplicate = siblingNames.includes(field.name);
@@ -2172,13 +2173,13 @@ function FieldEditor({
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Label', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Label', 'md-codeworks-form-builder'),
         value: field.label,
         onChange: setLabel
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.SelectControl, {
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Type', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Type', 'md-codeworks-form-builder'),
         value: type,
         options: types.map(([value, t]) => ({
           value,
@@ -2198,17 +2199,17 @@ function FieldEditor({
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Field name', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Field name', 'md-codeworks-form-builder'),
         value: field.name,
         onChange: name => onChange({
           name: slugify(name)
         }),
-        help: duplicate ? (0,external_wp_i18n_namespaceObject.__)('Another field already uses this name. It will get a number added when you save.', 'mdcodeworks-form-builder') : (0,external_wp_i18n_namespaceObject.__)('Used in entries and conditions.', 'mdcodeworks-form-builder'),
+        help: duplicate ? (0,external_wp_i18n_namespaceObject.__)('Another field already uses this name. It will get a number added when you save.', 'md-codeworks-form-builder') : (0,external_wp_i18n_namespaceObject.__)('Used in entries and conditions.', 'md-codeworks-form-builder'),
         className: duplicate ? 'has-warning' : ''
       }), hasPlaceholder ? /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Placeholder', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Placeholder', 'md-codeworks-form-builder'),
         value: field.placeholder,
         onChange: placeholder => onChange({
           placeholder
@@ -2218,22 +2219,22 @@ function FieldEditor({
         children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
           __nextHasNoMarginBottom: true,
           __next40pxDefaultSize: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Help text', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Help text', 'md-codeworks-form-builder'),
           value: field.description,
           onChange: description => onChange({
             description
           }),
-          placeholder: (0,external_wp_i18n_namespaceObject.__)('Shown under the label', 'mdcodeworks-form-builder')
+          placeholder: (0,external_wp_i18n_namespaceObject.__)('Shown under the label', 'md-codeworks-form-builder')
         })
       }), !['calendar', 'repeater'].includes(type) && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Segmented, {
-        label: (0,external_wp_i18n_namespaceObject.__)('Width', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Width', 'md-codeworks-form-builder'),
         value: field.width === 'half' ? 'half' : 'full',
         options: [{
           value: 'full',
-          label: (0,external_wp_i18n_namespaceObject.__)('Full', 'mdcodeworks-form-builder')
+          label: (0,external_wp_i18n_namespaceObject.__)('Full', 'md-codeworks-form-builder')
         }, {
           value: 'half',
-          label: (0,external_wp_i18n_namespaceObject.__)('Half', 'mdcodeworks-form-builder')
+          label: (0,external_wp_i18n_namespaceObject.__)('Half', 'md-codeworks-form-builder')
         }],
         onChange: width => onChange({
           width
@@ -2242,14 +2243,14 @@ function FieldEditor({
         className: "mdcwfb-toggles",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.ToggleControl, {
           __nextHasNoMarginBottom: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Required', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Required', 'md-codeworks-form-builder'),
           checked: !!field.required,
           onChange: required => onChange({
             required
           })
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.ToggleControl, {
           __nextHasNoMarginBottom: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Hide label', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Hide label', 'md-codeworks-form-builder'),
           checked: !!field.hideLabel,
           onChange: hideLabel => onChange({
             hideLabel
@@ -2258,8 +2259,8 @@ function FieldEditor({
       })]
     }), activeTab === 'options' && CHOICE_TYPES.includes(type) && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextareaControl, {
       __nextHasNoMarginBottom: true,
-      label: (0,external_wp_i18n_namespaceObject.__)('Options', 'mdcodeworks-form-builder'),
-      help: (0,external_wp_i18n_namespaceObject.__)('One option per line.', 'mdcodeworks-form-builder'),
+      label: (0,external_wp_i18n_namespaceObject.__)('Options', 'md-codeworks-form-builder'),
+      help: (0,external_wp_i18n_namespaceObject.__)('One option per line.', 'md-codeworks-form-builder'),
       rows: 6,
       value: (field.options || []).join('\n'),
       onChange: text => onChange({
@@ -2271,13 +2272,13 @@ function FieldEditor({
     }), activeTab === 'options' && (type === 'date' || type === 'calendar') && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
       className: "mdcwfb-form-grid",
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(DateRule, {
-        label: (0,external_wp_i18n_namespaceObject.__)('Earliest date', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Earliest date', 'md-codeworks-form-builder'),
         value: field.minDate,
         onChange: minDate => onChange({
           minDate
         })
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(DateRule, {
-        label: (0,external_wp_i18n_namespaceObject.__)('Latest date', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Latest date', 'md-codeworks-form-builder'),
         value: field.maxDate,
         onChange: maxDate => onChange({
           maxDate
@@ -2286,7 +2287,7 @@ function FieldEditor({
         className: "mdcwfb-span-2",
         children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.ToggleControl, {
           __nextHasNoMarginBottom: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Block weekends (Saturday and Sunday)', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Block weekends (Saturday and Sunday)', 'md-codeworks-form-builder'),
           checked: !!field.disableWeekends,
           onChange: disableWeekends => onChange({
             disableWeekends
@@ -2296,8 +2297,8 @@ function FieldEditor({
         className: "mdcwfb-span-2",
         children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextareaControl, {
           __nextHasNoMarginBottom: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Blocked dates', 'mdcodeworks-form-builder'),
-          help: (0,external_wp_i18n_namespaceObject.__)('One date per line, as YYYY-MM-DD (for example holidays or fully booked days).', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Blocked dates', 'md-codeworks-form-builder'),
+          help: (0,external_wp_i18n_namespaceObject.__)('One date per line, as YYYY-MM-DD (for example holidays or fully booked days).', 'md-codeworks-form-builder'),
           rows: 3,
           value: (field.disabledDates || []).join('\n'),
           onChange: text => onChange({
@@ -2309,7 +2310,7 @@ function FieldEditor({
         })
       }), type === 'date' && field.disableWeekends && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
         className: "mdcwfb-muted mdcwfb-span-2",
-        children: (0,external_wp_i18n_namespaceObject.__)("Tip: browsers' date pickers cannot grey out weekends. Visitors get a message instead. Use the Calendar field to show blocked days.", 'mdcodeworks-form-builder')
+        children: (0,external_wp_i18n_namespaceObject.__)("Tip: browsers' date pickers cannot grey out weekends. Visitors get a message instead. Use the Calendar field to show blocked days.", 'md-codeworks-form-builder')
       })]
     }), activeTab === 'options' && type === 'time' && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
       className: "mdcwfb-form-grid",
@@ -2317,7 +2318,7 @@ function FieldEditor({
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
         type: "time",
-        label: (0,external_wp_i18n_namespaceObject.__)('Earliest time', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Earliest time', 'md-codeworks-form-builder'),
         value: field.minTime,
         onChange: minTime => onChange({
           minTime
@@ -2326,7 +2327,7 @@ function FieldEditor({
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
         type: "time",
-        label: (0,external_wp_i18n_namespaceObject.__)('Latest time', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Latest time', 'md-codeworks-form-builder'),
         value: field.maxTime,
         onChange: maxTime => onChange({
           maxTime
@@ -2334,25 +2335,25 @@ function FieldEditor({
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.SelectControl, {
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Interval', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Interval', 'md-codeworks-form-builder'),
         value: String(field.timeStep || 30),
         options: [{
           value: '1',
-          label: (0,external_wp_i18n_namespaceObject.__)('Free entry (any minute)', 'mdcodeworks-form-builder')
+          label: (0,external_wp_i18n_namespaceObject.__)('Free entry (any minute)', 'md-codeworks-form-builder')
         }, /* translators: %d: number of minutes. */
         ...TIME_STEPS.map(m => ({
           value: String(m),
-          label: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Every %d minutes', 'mdcodeworks-form-builder'), m)
+          label: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Every %d minutes', 'md-codeworks-form-builder'), m)
         }))],
         onChange: value => onChange({
           timeStep: Number(value)
         }),
-        help: Number(field.timeStep) >= 5 ? (0,external_wp_i18n_namespaceObject.__)('Visitors pick from a list of time slots.', 'mdcodeworks-form-builder') : (0,external_wp_i18n_namespaceObject.__)("Visitors type a time or use the browser's picker.", 'mdcodeworks-form-builder')
+        help: Number(field.timeStep) >= 5 ? (0,external_wp_i18n_namespaceObject.__)('Visitors pick from a list of time slots.', 'md-codeworks-form-builder') : (0,external_wp_i18n_namespaceObject.__)("Visitors type a time or use the browser's picker.", 'md-codeworks-form-builder')
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         className: "mdcwfb-time-preview",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
           className: "mdcwfb-control-label",
-          children: (0,external_wp_i18n_namespaceObject.__)('Available', 'mdcodeworks-form-builder')
+          children: (0,external_wp_i18n_namespaceObject.__)('Available', 'md-codeworks-form-builder')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("span", {
           children: [formatTime(field.minTime || '00:00'), " \u2013", ' ', formatTime(field.maxTime || '23:59')]
         })]
@@ -2363,7 +2364,7 @@ function FieldEditor({
         className: "mdcwfb-span-2",
         children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.ToggleControl, {
           __nextHasNoMarginBottom: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Allow several files', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Allow several files', 'md-codeworks-form-builder'),
           checked: !!field.multiple,
           onChange: multiple => onChange({
             multiple
@@ -2375,7 +2376,7 @@ function FieldEditor({
         type: "number",
         min: 1,
         max: 20,
-        label: (0,external_wp_i18n_namespaceObject.__)('Maximum files', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Maximum files', 'md-codeworks-form-builder'),
         value: field.maxFiles,
         onChange: value => onChange({
           maxFiles: Math.min(20, Math.max(1, parseInt(value, 10) || 1))
@@ -2383,18 +2384,18 @@ function FieldEditor({
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Allowed file types', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Allowed file types', 'md-codeworks-form-builder'),
         value: field.allowedTypes,
         onChange: allowedTypes => onChange({
           allowedTypes
         }),
-        help: (0,external_wp_i18n_namespaceObject.__)('Extensions separated by commas. Only types WordPress allows are kept.', 'mdcodeworks-form-builder')
+        help: (0,external_wp_i18n_namespaceObject.__)('Extensions separated by commas. Only types WordPress allows are kept.', 'md-codeworks-form-builder')
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("p", {
         className: "mdcwfb-muted mdcwfb-span-2",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
           className: "dashicons dashicons-lock",
           "aria-hidden": "true"
-        }), ' ', (0,external_wp_i18n_namespaceObject.__)('Files are stored privately and can only be downloaded by administrators from the entry screen.', 'mdcodeworks-form-builder')]
+        }), ' ', (0,external_wp_i18n_namespaceObject.__)('Files are stored privately and can only be downloaded by administrators from the entry screen.', 'md-codeworks-form-builder')]
       })]
     }), activeTab === 'options' && type === 'repeater' && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(SubFields, {
       field: field,
@@ -2408,7 +2409,7 @@ function FieldEditor({
 }
 ;// ./src/admin/index.jsx
 /**
- * Form builder (Forms › Edit form). Edits the form configuration and keeps it in a hidden input,
+ * Form builder (MD Forms › Edit Form). Edits the form configuration and keeps it in a hidden input,
  * which WordPress saves with the post (CPT::save() sanitizes it).
  *
  * Tabs: Build (steps and fields), Settings (email, messages, spam protection), Preview.
@@ -2468,7 +2469,7 @@ function FieldCard({
       className: "mdcwfb-field-card__head",
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         className: "mdcwfb-drag",
-        title: (0,external_wp_i18n_namespaceObject.__)('Drag to reorder', 'mdcodeworks-form-builder'),
+        title: (0,external_wp_i18n_namespaceObject.__)('Drag to reorder', 'md-codeworks-form-builder'),
         "aria-hidden": "true",
         onMouseDown: () => setCanDrag(true),
         onMouseUp: () => setCanDrag(false),
@@ -2488,9 +2489,9 @@ function FieldCard({
         onClick: onToggle,
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("span", {
           className: "mdcwfb-field-card__label",
-          children: [field.label || (0,external_wp_i18n_namespaceObject.__)('(no label)', 'mdcodeworks-form-builder'), field.required && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
+          children: [field.label || (0,external_wp_i18n_namespaceObject.__)('(no label)', 'md-codeworks-form-builder'), field.required && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
             className: "mdcwfb-required",
-            title: (0,external_wp_i18n_namespaceObject.__)('Required', 'mdcodeworks-form-builder'),
+            title: (0,external_wp_i18n_namespaceObject.__)('Required', 'md-codeworks-form-builder'),
             children: "*"
           })]
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("span", {
@@ -2502,13 +2503,13 @@ function FieldCard({
             children: field.name
           }), field.width === 'half' && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
             className: "mdcwfb-badge",
-            children: (0,external_wp_i18n_namespaceObject.__)('Half width', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('Half width', 'md-codeworks-form-builder')
           }), field.conditions?.length > 0 && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("span", {
             className: "mdcwfb-badge mdcwfb-badge--logic",
             children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
               className: "dashicons dashicons-randomize",
               "aria-hidden": "true"
-            }), (0,external_wp_i18n_namespaceObject.__)('Conditional', 'mdcodeworks-form-builder')]
+            }), (0,external_wp_i18n_namespaceObject.__)('Conditional', 'md-codeworks-form-builder')]
           })]
         })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
@@ -2516,25 +2517,25 @@ function FieldCard({
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
           size: "small",
           icon: "arrow-up-alt2",
-          label: (0,external_wp_i18n_namespaceObject.__)('Move up', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Move up', 'md-codeworks-form-builder'),
           disabled: index === 0,
           onClick: () => onMove(-1)
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
           size: "small",
           icon: "arrow-down-alt2",
-          label: (0,external_wp_i18n_namespaceObject.__)('Move down', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Move down', 'md-codeworks-form-builder'),
           disabled: index === count - 1,
           onClick: () => onMove(1)
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
           size: "small",
           icon: "admin-page",
-          label: (0,external_wp_i18n_namespaceObject.__)('Duplicate', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Duplicate', 'md-codeworks-form-builder'),
           onClick: onDuplicate
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
           size: "small",
           icon: "trash",
           isDestructive: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Delete', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Delete', 'md-codeworks-form-builder'),
           onClick: onDelete
         })]
       })]
@@ -2600,7 +2601,7 @@ function BuildTab({
     /* translators: %d: step number. */
     const next = {
       id: uid('step'),
-      title: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Step %d', 'mdcodeworks-form-builder'), steps.length + 1),
+      title: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Step %d', 'md-codeworks-form-builder'), steps.length + 1),
       fields: []
     };
     setSteps([...steps, next]);
@@ -2610,7 +2611,7 @@ function BuildTab({
     if (steps.length <= 1) {
       return;
     }
-    if (step.fields.length && !window.confirm((0,external_wp_i18n_namespaceObject.__)('Delete this step and its fields?', 'mdcodeworks-form-builder'))) {
+    if (step.fields.length && !window.confirm((0,external_wp_i18n_namespaceObject.__)('Delete this step and its fields?', 'md-codeworks-form-builder'))) {
       return;
     }
     const next = steps.filter(s => s.id !== step.id);
@@ -2657,10 +2658,10 @@ function BuildTab({
     className: "mdcwfb-build",
     children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("aside", {
       className: "mdcwfb-palette",
-      "aria-label": (0,external_wp_i18n_namespaceObject.__)('Add a field', 'mdcodeworks-form-builder'),
+      "aria-label": (0,external_wp_i18n_namespaceObject.__)('Add a field', 'md-codeworks-form-builder'),
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h3", {
         className: "mdcwfb-panel-title",
-        children: (0,external_wp_i18n_namespaceObject.__)('Add a field', 'mdcodeworks-form-builder')
+        children: (0,external_wp_i18n_namespaceObject.__)('Add a field', 'md-codeworks-form-builder')
       }), GROUPS.map(group => {
         const types = Object.entries(FIELD_TYPES).filter(([, t]) => t.group === group.id);
         return types.length ? /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
@@ -2689,7 +2690,7 @@ function BuildTab({
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         className: "mdcwfb-step-tabs",
         role: "tablist",
-        "aria-label": (0,external_wp_i18n_namespaceObject.__)('Steps', 'mdcodeworks-form-builder'),
+        "aria-label": (0,external_wp_i18n_namespaceObject.__)('Steps', 'md-codeworks-form-builder'),
         children: [steps.map((s, i) => /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("button", {
           type: "button",
           role: "tab",
@@ -2701,7 +2702,7 @@ function BuildTab({
             children: i + 1
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
             className: "mdcwfb-step-tab__title",
-            children: s.title || (0,external_wp_i18n_namespaceObject.__)('Untitled step', 'mdcodeworks-form-builder')
+            children: s.title || (0,external_wp_i18n_namespaceObject.__)('Untitled step', 'md-codeworks-form-builder')
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
             className: "mdcwfb-step-tab__count",
             children: s.fields.length
@@ -2710,7 +2711,7 @@ function BuildTab({
           variant: "tertiary",
           icon: "plus-alt2",
           onClick: addStep,
-          children: (0,external_wp_i18n_namespaceObject.__)('Add step', 'mdcodeworks-form-builder')
+          children: (0,external_wp_i18n_namespaceObject.__)('Add step', 'md-codeworks-form-builder')
         })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         className: "mdcwfb-step-head",
@@ -2718,31 +2719,31 @@ function BuildTab({
           __nextHasNoMarginBottom: true,
           __next40pxDefaultSize: true,
           className: "mdcwfb-step-title",
-          label: (0,external_wp_i18n_namespaceObject.__)('Step title', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Step title', 'md-codeworks-form-builder'),
           value: step.title,
           onChange: title => updateStep({
             title
           }),
-          help: steps.length === 1 ? (0,external_wp_i18n_namespaceObject.__)('Add a second step to turn this into a multi-step form.', 'mdcodeworks-form-builder') : undefined
+          help: steps.length === 1 ? (0,external_wp_i18n_namespaceObject.__)('Add a second step to turn this into a multi-step form.', 'md-codeworks-form-builder') : undefined
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           className: "mdcwfb-step-head__actions",
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
             size: "small",
             icon: "arrow-left-alt2",
-            label: (0,external_wp_i18n_namespaceObject.__)('Move step left', 'mdcodeworks-form-builder'),
+            label: (0,external_wp_i18n_namespaceObject.__)('Move step left', 'md-codeworks-form-builder'),
             disabled: stepIndex === 0,
             onClick: () => setSteps(move(steps, stepIndex, stepIndex - 1))
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
             size: "small",
             icon: "arrow-right-alt2",
-            label: (0,external_wp_i18n_namespaceObject.__)('Move step right', 'mdcodeworks-form-builder'),
+            label: (0,external_wp_i18n_namespaceObject.__)('Move step right', 'md-codeworks-form-builder'),
             disabled: stepIndex === steps.length - 1,
             onClick: () => setSteps(move(steps, stepIndex, stepIndex + 1))
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.Button, {
             size: "small",
             icon: "trash",
             isDestructive: true,
-            label: (0,external_wp_i18n_namespaceObject.__)('Delete step', 'mdcodeworks-form-builder'),
+            label: (0,external_wp_i18n_namespaceObject.__)('Delete step', 'md-codeworks-form-builder'),
             disabled: steps.length <= 1,
             onClick: deleteStep
           })]
@@ -2770,7 +2771,7 @@ function BuildTab({
             };
             copy.name = uniqueName(`${field.name}_copy`, allNames(steps));
             /* translators: %s: field label. */
-            copy.label = (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s (copy)', 'mdcodeworks-form-builder'), field.label);
+            copy.label = (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s (copy)', 'md-codeworks-form-builder'), field.label);
             setFields(fields => {
               const next = [...fields];
               next.splice(index + 1, 0, copy);
@@ -2790,9 +2791,9 @@ function BuildTab({
             className: "dashicons dashicons-welcome-add-page",
             "aria-hidden": "true"
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("strong", {
-            children: (0,external_wp_i18n_namespaceObject.__)('This step has no fields yet', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('This step has no fields yet', 'md-codeworks-form-builder')
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
-            children: (0,external_wp_i18n_namespaceObject.__)('Pick a field type on the left to add it here.', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('Pick a field type on the left to add it here.', 'md-codeworks-form-builder')
           })]
         })]
       })]
@@ -2834,33 +2835,33 @@ function SettingsTab({
           "aria-hidden": "true"
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h3", {
-            children: (0,external_wp_i18n_namespaceObject.__)('Email notification', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('Email notification', 'md-codeworks-form-builder')
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-            children: (0,external_wp_i18n_namespaceObject.__)('Every entry is saved under Entries. You can also get it by email.', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('Every entry is saved under Entries. You can also get it by email.', 'md-codeworks-form-builder')
           })]
         })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.ToggleControl, {
         __nextHasNoMarginBottom: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Send an email for each entry', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Send an email for each entry', 'md-codeworks-form-builder'),
         checked: !!s.sendEmail,
         onChange: set('sendEmail')
       }), s.sendEmail && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)(external_ReactJSXRuntime_namespaceObject.Fragment, {
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
           __nextHasNoMarginBottom: true,
           __next40pxDefaultSize: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Send to', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Send to', 'md-codeworks-form-builder'),
           value: s.emailTo,
           onChange: set('emailTo'),
-          help: (0,external_wp_i18n_namespaceObject.__)('Separate several addresses with commas.', 'mdcodeworks-form-builder')
+          help: (0,external_wp_i18n_namespaceObject.__)('Separate several addresses with commas.', 'md-codeworks-form-builder')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
           __nextHasNoMarginBottom: true,
           __next40pxDefaultSize: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Subject', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Subject', 'md-codeworks-form-builder'),
           value: s.emailSubject,
           onChange: set('emailSubject')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.ToggleControl, {
           __nextHasNoMarginBottom: true,
-          label: (0,external_wp_i18n_namespaceObject.__)('Attach uploaded files', 'mdcodeworks-form-builder'),
+          label: (0,external_wp_i18n_namespaceObject.__)('Attach uploaded files', 'md-codeworks-form-builder'),
           checked: !!s.attachUploads,
           onChange: set('attachUploads')
         })]
@@ -2874,21 +2875,21 @@ function SettingsTab({
           "aria-hidden": "true"
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h3", {
-            children: (0,external_wp_i18n_namespaceObject.__)('Messages', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('Messages', 'md-codeworks-form-builder')
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-            children: (0,external_wp_i18n_namespaceObject.__)('What visitors see on the button and after they send the form.', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('What visitors see on the button and after they send the form.', 'md-codeworks-form-builder')
           })]
         })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextControl, {
         __nextHasNoMarginBottom: true,
         __next40pxDefaultSize: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Submit button text', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Submit button text', 'md-codeworks-form-builder'),
         value: s.submitText,
-        placeholder: (0,external_wp_i18n_namespaceObject.__)('Submit', 'mdcodeworks-form-builder'),
+        placeholder: (0,external_wp_i18n_namespaceObject.__)('Submit', 'md-codeworks-form-builder'),
         onChange: set('submitText')
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.TextareaControl, {
         __nextHasNoMarginBottom: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Success message', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Success message', 'md-codeworks-form-builder'),
         rows: 3,
         value: s.successMessage,
         onChange: set('successMessage')
@@ -2902,22 +2903,22 @@ function SettingsTab({
           "aria-hidden": "true"
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h3", {
-            children: (0,external_wp_i18n_namespaceObject.__)('Spam protection', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('Spam protection', 'md-codeworks-form-builder')
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-            children: (0,external_wp_i18n_namespaceObject.__)('A hidden honeypot field is always on. Turn on Google reCAPTCHA v2 ("I\'m not a robot") for more protection.', 'mdcodeworks-form-builder')
+            children: (0,external_wp_i18n_namespaceObject.__)('A hidden honeypot field is always on. Turn on Google reCAPTCHA v2 ("I\'m not a robot") for more protection.', 'md-codeworks-form-builder')
           })]
         })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(external_wp_components_namespaceObject.ToggleControl, {
         __nextHasNoMarginBottom: true,
-        label: (0,external_wp_i18n_namespaceObject.__)('Use Google reCAPTCHA v2', 'mdcodeworks-form-builder'),
+        label: (0,external_wp_i18n_namespaceObject.__)('Use Google reCAPTCHA v2', 'md-codeworks-form-builder'),
         checked: !!s.enableRecaptcha,
         onChange: set('enableRecaptcha')
       }), s.enableRecaptcha && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)(external_wp_components_namespaceObject.Notice, {
         status: recaptchaReady ? 'info' : 'warning',
         isDismissible: false,
-        children: [recaptchaReady ? (0,external_wp_i18n_namespaceObject.__)('This form uses the reCAPTCHA keys saved in MD Forms › Settings.', 'mdcodeworks-form-builder') : (0,external_wp_i18n_namespaceObject.__)('Add your reCAPTCHA v2 site key and secret key in MD Forms › Settings. Until then, reCAPTCHA stays off.', 'mdcodeworks-form-builder'), ' ', /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("a", {
+        children: [recaptchaReady ? (0,external_wp_i18n_namespaceObject.__)('This form uses the reCAPTCHA keys saved in MD Forms › Settings.', 'md-codeworks-form-builder') : (0,external_wp_i18n_namespaceObject.__)('Add your reCAPTCHA v2 site key and secret key in MD Forms › Settings. Until then, reCAPTCHA stays off.', 'md-codeworks-form-builder'), ' ', /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("a", {
           href: settingsUrl,
-          children: (0,external_wp_i18n_namespaceObject.__)('Open settings', 'mdcodeworks-form-builder')
+          children: (0,external_wp_i18n_namespaceObject.__)('Open settings', 'md-codeworks-form-builder')
         })]
       })]
     })]
@@ -2934,7 +2935,7 @@ function PreviewTab({
   config
 }) {
   const [device, setDevice] = (0,external_wp_element_namespaceObject.useState)('desktop');
-  const title = document.getElementById('title')?.value || (0,external_wp_i18n_namespaceObject.__)('Form preview', 'mdcodeworks-form-builder');
+  const title = document.getElementById('title')?.value || (0,external_wp_i18n_namespaceObject.__)('Form preview', 'md-codeworks-form-builder');
   const data = (0,external_wp_element_namespaceObject.useMemo)(() => ({
     formId: 0,
     displayMode: 'inline',
@@ -2950,15 +2951,15 @@ function PreviewTab({
         value: device,
         options: [{
           value: 'desktop',
-          label: (0,external_wp_i18n_namespaceObject.__)('Desktop', 'mdcodeworks-form-builder')
+          label: (0,external_wp_i18n_namespaceObject.__)('Desktop', 'md-codeworks-form-builder')
         }, {
           value: 'mobile',
-          label: (0,external_wp_i18n_namespaceObject.__)('Mobile', 'mdcodeworks-form-builder')
+          label: (0,external_wp_i18n_namespaceObject.__)('Mobile', 'md-codeworks-form-builder')
         }],
         onChange: setDevice
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         className: "mdcwfb-muted",
-        children: (0,external_wp_i18n_namespaceObject.__)('Try the form here. Nothing is sent.', 'mdcodeworks-form-builder')
+        children: (0,external_wp_i18n_namespaceObject.__)('Try the form here. Nothing is sent.', 'md-codeworks-form-builder')
       })]
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("div", {
       className: `mdcwfb-preview__stage is-${device}`,
@@ -3024,15 +3025,15 @@ function admin_App({
   const fieldCount = config.steps.reduce((n, s) => n + s.fields.length, 0);
   const tabs = [{
     id: 'build',
-    label: (0,external_wp_i18n_namespaceObject.__)('Build', 'mdcodeworks-form-builder'),
+    label: (0,external_wp_i18n_namespaceObject.__)('Build', 'md-codeworks-form-builder'),
     icon: 'layout'
   }, {
     id: 'settings',
-    label: (0,external_wp_i18n_namespaceObject.__)('Settings', 'mdcodeworks-form-builder'),
+    label: (0,external_wp_i18n_namespaceObject.__)('Settings', 'md-codeworks-form-builder'),
     icon: 'admin-generic'
   }, {
     id: 'preview',
-    label: (0,external_wp_i18n_namespaceObject.__)('Preview', 'mdcodeworks-form-builder'),
+    label: (0,external_wp_i18n_namespaceObject.__)('Preview', 'md-codeworks-form-builder'),
     icon: 'visibility'
   }];
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
@@ -3056,13 +3057,13 @@ function admin_App({
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         className: "mdcwfb-builder__status",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("span", {
-          children: [(0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%d field', '%d fields', fieldCount, 'mdcodeworks-form-builder'), fieldCount), ' · ', (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%d step', '%d steps', config.steps.length, 'mdcodeworks-form-builder'), config.steps.length)]
+          children: [(0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%d field', '%d fields', fieldCount, 'md-codeworks-form-builder'), fieldCount), ' · ', (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%d step', '%d steps', config.steps.length, 'md-codeworks-form-builder'), config.steps.length)]
         }), dirty && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("span", {
           className: "mdcwfb-unsaved",
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
             className: "mdcwfb-unsaved__dot",
             "aria-hidden": "true"
-          }), (0,external_wp_i18n_namespaceObject.__)('Unsaved changes: click Publish or Update to save', 'mdcodeworks-form-builder')]
+          }), (0,external_wp_i18n_namespaceObject.__)('Unsaved changes: click Publish or Update to save', 'md-codeworks-form-builder')]
         })]
       })]
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
@@ -3100,7 +3101,7 @@ function normalize(raw) {
     },
     steps: (config.steps?.length ? config.steps : [{
       id: 'step_1',
-      title: (0,external_wp_i18n_namespaceObject.__)('Step 1', 'mdcodeworks-form-builder'),
+      title: (0,external_wp_i18n_namespaceObject.__)('Step 1', 'md-codeworks-form-builder'),
       fields: []
     }]).map(step => ({
       ...step,
@@ -3226,8 +3227,8 @@ if (mountNode) {
 /******/ 			return __webpack_require__.O(result);
 /******/ 		}
 /******/ 		
-/******/ 		var chunkLoadingGlobal = globalThis["webpackChunkmdcodeworks_form_builder"];
-/******/ 		if(!Array.isArray(chunkLoadingGlobal)) chunkLoadingGlobal = globalThis["webpackChunkmdcodeworks_form_builder"] = [];
+/******/ 		var chunkLoadingGlobal = globalThis["webpackChunkmd_codeworks_form_builder"];
+/******/ 		if(!Array.isArray(chunkLoadingGlobal)) chunkLoadingGlobal = globalThis["webpackChunkmd_codeworks_form_builder"] = [];
 /******/ 		chunkLoadingGlobal.forEach(webpackJsonpCallback.bind(0, 0));
 /******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(0, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
 /******/ 	})();

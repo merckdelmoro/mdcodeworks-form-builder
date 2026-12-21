@@ -2,7 +2,7 @@
 /**
  * Field types: the schema of one field, its sanitizing, server-side validation and formatting.
  *
- * The same rules are mirrored in src/shared/fields.js for the browser. PHP is the authority:
+ * The same rules are mirrored in src/shared/rules.js for the browser. PHP is the authority:
  * every submission is validated here again.
  *
  * @package MDCodeworks_Form_Builder
@@ -26,19 +26,19 @@ class Fields {
 	 */
 	public static function types() {
 		return array(
-			'text'     => array( 'label' => __( 'Text', 'mdcodeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
-			'email'    => array( 'label' => __( 'Email', 'mdcodeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
-			'tel'      => array( 'label' => __( 'Phone', 'mdcodeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
-			'number'   => array( 'label' => __( 'Number', 'mdcodeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
-			'textarea' => array( 'label' => __( 'Paragraph', 'mdcodeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
-			'select'   => array( 'label' => __( 'Dropdown', 'mdcodeworks-form-builder' ), 'group' => 'choice', 'sub' => true ),
-			'radio'    => array( 'label' => __( 'Radio buttons', 'mdcodeworks-form-builder' ), 'group' => 'choice', 'sub' => true ),
-			'checkbox' => array( 'label' => __( 'Checkboxes', 'mdcodeworks-form-builder' ), 'group' => 'choice', 'sub' => true ),
-			'date'     => array( 'label' => __( 'Date', 'mdcodeworks-form-builder' ), 'group' => 'datetime', 'sub' => true ),
-			'time'     => array( 'label' => __( 'Time', 'mdcodeworks-form-builder' ), 'group' => 'datetime', 'sub' => true ),
-			'calendar' => array( 'label' => __( 'Calendar', 'mdcodeworks-form-builder' ), 'group' => 'datetime', 'sub' => false ),
-			'file'     => array( 'label' => __( 'File upload', 'mdcodeworks-form-builder' ), 'group' => 'advanced', 'sub' => false ),
-			'repeater' => array( 'label' => __( 'Repeater', 'mdcodeworks-form-builder' ), 'group' => 'advanced', 'sub' => false ),
+			'text'     => array( 'label' => __( 'Text', 'md-codeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
+			'email'    => array( 'label' => __( 'Email', 'md-codeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
+			'tel'      => array( 'label' => __( 'Phone', 'md-codeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
+			'number'   => array( 'label' => __( 'Number', 'md-codeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
+			'textarea' => array( 'label' => __( 'Paragraph', 'md-codeworks-form-builder' ), 'group' => 'basic', 'sub' => true ),
+			'select'   => array( 'label' => __( 'Dropdown', 'md-codeworks-form-builder' ), 'group' => 'choice', 'sub' => true ),
+			'radio'    => array( 'label' => __( 'Radio buttons', 'md-codeworks-form-builder' ), 'group' => 'choice', 'sub' => true ),
+			'checkbox' => array( 'label' => __( 'Checkboxes', 'md-codeworks-form-builder' ), 'group' => 'choice', 'sub' => true ),
+			'date'     => array( 'label' => __( 'Date', 'md-codeworks-form-builder' ), 'group' => 'datetime', 'sub' => true ),
+			'time'     => array( 'label' => __( 'Time', 'md-codeworks-form-builder' ), 'group' => 'datetime', 'sub' => true ),
+			'calendar' => array( 'label' => __( 'Calendar', 'md-codeworks-form-builder' ), 'group' => 'datetime', 'sub' => false ),
+			'file'     => array( 'label' => __( 'File upload', 'md-codeworks-form-builder' ), 'group' => 'advanced', 'sub' => false ),
+			'repeater' => array( 'label' => __( 'Repeater', 'md-codeworks-form-builder' ), 'group' => 'advanced', 'sub' => false ),
 		);
 	}
 
@@ -310,33 +310,33 @@ class Fields {
 
 		if ( $empty ) {
 			/* translators: %s: field label. */
-			return ! empty( $field['required'] ) && 'file' !== $type ? sprintf( __( '%s is required.', 'mdcodeworks-form-builder' ), $label ) : '';
+			return ! empty( $field['required'] ) && 'file' !== $type ? sprintf( __( '%s is required.', 'md-codeworks-form-builder' ), $label ) : '';
 		}
 
 		switch ( $type ) {
 			case 'email':
 				if ( ! is_email( $value ) ) {
 					/* translators: %s: field label. */
-					return sprintf( __( '%s must be a valid email address.', 'mdcodeworks-form-builder' ), $label );
+					return sprintf( __( '%s must be a valid email address.', 'md-codeworks-form-builder' ), $label );
 				}
 				break;
 			case 'number':
 				if ( ! is_numeric( $value ) ) {
 					/* translators: %s: field label. */
-					return sprintf( __( '%s must be a number.', 'mdcodeworks-form-builder' ), $label );
+					return sprintf( __( '%s must be a number.', 'md-codeworks-form-builder' ), $label );
 				}
 				break;
 			case 'select':
 			case 'radio':
 				if ( ! empty( $field['options'] ) && ! in_array( $value, $field['options'], true ) ) {
 					/* translators: %s: field label. */
-					return sprintf( __( 'Please choose a valid option for %s.', 'mdcodeworks-form-builder' ), $label );
+					return sprintf( __( 'Please choose a valid option for %s.', 'md-codeworks-form-builder' ), $label );
 				}
 				break;
 			case 'checkbox':
 				if ( ! empty( $field['options'] ) && array_diff( (array) $value, $field['options'] ) ) {
 					/* translators: %s: field label. */
-					return sprintf( __( 'Please choose valid options for %s.', 'mdcodeworks-form-builder' ), $label );
+					return sprintf( __( 'Please choose valid options for %s.', 'md-codeworks-form-builder' ), $label );
 				}
 				break;
 			case 'date':
@@ -360,25 +360,25 @@ class Fields {
 		$date = self::parse_date( $value );
 		if ( ! $date ) {
 			/* translators: %s: field label. */
-			return sprintf( __( '%s must be a valid date.', 'mdcodeworks-form-builder' ), $label );
+			return sprintf( __( '%s must be a valid date.', 'md-codeworks-form-builder' ), $label );
 		}
 		$min = self::resolve_date_rule( $field['minDate'] ?? '' );
 		$max = self::resolve_date_rule( $field['maxDate'] ?? '' );
 		if ( $min && $value < $min ) {
 			/* translators: 1: field label, 2: earliest allowed date. */
-			return sprintf( __( '%1$s must be on or after %2$s.', 'mdcodeworks-form-builder' ), $label, self::format_date( $min ) );
+			return sprintf( __( '%1$s must be on or after %2$s.', 'md-codeworks-form-builder' ), $label, self::format_date( $min ) );
 		}
 		if ( $max && $value > $max ) {
 			/* translators: 1: field label, 2: latest allowed date. */
-			return sprintf( __( '%1$s must be on or before %2$s.', 'mdcodeworks-form-builder' ), $label, self::format_date( $max ) );
+			return sprintf( __( '%1$s must be on or before %2$s.', 'md-codeworks-form-builder' ), $label, self::format_date( $max ) );
 		}
 		if ( ! empty( $field['disableWeekends'] ) && (int) $date->format( 'N' ) >= 6 ) {
 			/* translators: %s: field label. */
-			return sprintf( __( '%s cannot be on a weekend.', 'mdcodeworks-form-builder' ), $label );
+			return sprintf( __( '%s cannot be on a weekend.', 'md-codeworks-form-builder' ), $label );
 		}
 		if ( in_array( $value, $field['disabledDates'] ?? array(), true ) ) {
 			/* translators: %s: field label. */
-			return sprintf( __( 'The chosen date for %s is not available.', 'mdcodeworks-form-builder' ), $label );
+			return sprintf( __( 'The chosen date for %s is not available.', 'md-codeworks-form-builder' ), $label );
 		}
 		return '';
 	}
@@ -395,22 +395,22 @@ class Fields {
 		$minutes = self::parse_time( $value );
 		if ( null === $minutes ) {
 			/* translators: %s: field label. */
-			return sprintf( __( '%s must be a valid time.', 'mdcodeworks-form-builder' ), $label );
+			return sprintf( __( '%s must be a valid time.', 'md-codeworks-form-builder' ), $label );
 		}
 		$min = self::parse_time( $field['minTime'] ?? '' );
 		$max = self::parse_time( $field['maxTime'] ?? '' );
 		if ( null !== $min && $minutes < $min ) {
 			/* translators: 1: field label, 2: earliest allowed time. */
-			return sprintf( __( '%1$s must be at or after %2$s.', 'mdcodeworks-form-builder' ), $label, self::format_time( $field['minTime'] ) );
+			return sprintf( __( '%1$s must be at or after %2$s.', 'md-codeworks-form-builder' ), $label, self::format_time( $field['minTime'] ) );
 		}
 		if ( null !== $max && $minutes > $max ) {
 			/* translators: 1: field label, 2: latest allowed time. */
-			return sprintf( __( '%1$s must be at or before %2$s.', 'mdcodeworks-form-builder' ), $label, self::format_time( $field['maxTime'] ) );
+			return sprintf( __( '%1$s must be at or before %2$s.', 'md-codeworks-form-builder' ), $label, self::format_time( $field['maxTime'] ) );
 		}
 		$step = max( 1, (int) ( $field['timeStep'] ?? 1 ) );
 		if ( $step > 1 && 0 !== ( $minutes - ( null !== $min ? $min : 0 ) ) % $step ) {
 			/* translators: 1: field label, 2: number of minutes. */
-			return sprintf( __( '%1$s must be in steps of %2$d minutes.', 'mdcodeworks-form-builder' ), $label, $step );
+			return sprintf( __( '%1$s must be in steps of %2$d minutes.', 'md-codeworks-form-builder' ), $label, $step );
 		}
 		return '';
 	}
@@ -454,7 +454,7 @@ class Fields {
 			$lines = array();
 			foreach ( is_array( $value ) ? $value : array() as $i => $row ) {
 				/* translators: %d: row number. */
-				$lines[] = sprintf( __( 'Row %d', 'mdcodeworks-form-builder' ), $i + 1 );
+				$lines[] = sprintf( __( 'Row %d', 'md-codeworks-form-builder' ), $i + 1 );
 				foreach ( $field['subFields'] ?? array() as $sub ) {
 					$lines[] = '  ' . ( $sub['label'] ? $sub['label'] : $sub['name'] ) . ': ' . self::display_value( $sub, is_array( $row ) ? ( $row[ $sub['name'] ] ?? '' ) : '' );
 				}

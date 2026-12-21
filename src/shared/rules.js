@@ -263,7 +263,7 @@ export function validateValue( field, value, label, locale ) {
 		/* translators: %s: field label. */
 		return field.required
 			? sprintf(
-					__( '%s is required.', 'mdcodeworks-form-builder' ),
+					__( '%s is required.', 'md-codeworks-form-builder' ),
 					label
 				)
 			: '';
@@ -276,7 +276,7 @@ export function validateValue( field, value, label, locale ) {
 				: sprintf(
 						__(
 							'%s must be a valid email address.',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						),
 						label
 					);
@@ -287,7 +287,7 @@ export function validateValue( field, value, label, locale ) {
 				: sprintf(
 						__(
 							'%s must be a number.',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						),
 						label
 					);
@@ -298,7 +298,7 @@ export function validateValue( field, value, label, locale ) {
 					sprintf(
 						__(
 							'Too many files for %s.',
-							'mdcodeworks-form-builder'
+							'md-codeworks-form-builder'
 						),
 						label
 					)
@@ -310,7 +310,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'%s must be a valid date.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label
 				);
@@ -321,7 +321,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'%1$s must be on or after %2$s.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label,
 					formatDate( resolveDateRule( field.minDate ), locale )
@@ -332,7 +332,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'%1$s must be on or before %2$s.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label,
 					formatDate( resolveDateRule( field.maxDate ), locale )
@@ -343,7 +343,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'%s cannot be on a weekend.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label
 				);
@@ -353,7 +353,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'The chosen date for %s is not available.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label
 				);
@@ -367,7 +367,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'%s must be a valid time.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label
 				);
@@ -379,7 +379,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'%1$s must be at or after %2$s.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label,
 					formatTime( field.minTime, locale )
@@ -390,7 +390,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'%1$s must be at or before %2$s.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label,
 					formatTime( field.maxTime, locale )
@@ -402,7 +402,7 @@ export function validateValue( field, value, label, locale ) {
 				return sprintf(
 					__(
 						'%1$s must be in steps of %2$d minutes.',
-						'mdcodeworks-form-builder'
+						'md-codeworks-form-builder'
 					),
 					label,
 					step
@@ -441,7 +441,7 @@ export function validateField( field, value, values, locale ) {
 			}
 			/* translators: 1: repeater label, 2: row number, 3: sub-field label. */
 			const subLabel = sprintf(
-				__( '%1$s (row %2$d): %3$s', 'mdcodeworks-form-builder' ),
+				__( '%1$s (row %2$d): %3$s', 'md-codeworks-form-builder' ),
 				label,
 				i + 1,
 				sub.label || sub.name
