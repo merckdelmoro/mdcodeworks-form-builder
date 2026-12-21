@@ -1,8 +1,8 @@
 {
 	"name": "md-codeworks-form-builder",
-	"version": "3.0.0",
+	"version": "3.1.0",
 	"private": true,
-	"description": "MD Codeworks - Form Builder: multi-step WordPress form builder with date, time and calendar fields, conditional logic, entries and Elementor widgets.",
+	"description": "MD Codeworks - Form Builder: multi-step WordPress form builder with date, time and calendar fields, conditional logic, entries, a block and Elementor widgets.",
 	"license": "GPL-2.0-or-later",
 	"author": "merckdelmoro",
 	"scripts": {

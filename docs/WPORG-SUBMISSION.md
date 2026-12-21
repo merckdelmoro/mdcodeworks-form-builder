@@ -73,8 +73,8 @@ These go in the SVN `assets/` folder, not in `trunk/`.
 
    - Copy the unzipped plugin into `trunk/`.
    - Copy `.wordpress-org/*` into `assets/`.
-   - `svn cp trunk tags/3.0.0`
-   - `svn add` the new files, then `svn ci -m "Release 3.0.0"`.
+   - `svn cp trunk tags/3.1.0`
+   - `svn add` the new files, then `svn ci -m "Release 3.1.0"`.
 
 5. If the SVG icon or PNGs show the wrong type in the browser, set MIME types:
    `svn propset svn:mime-type image/png assets/*.png` and `image/svg+xml` for `icon.svg`.

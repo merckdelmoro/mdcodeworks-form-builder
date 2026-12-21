@@ -1,7 +1,20 @@
-# HANDOFF: MD Codeworks - Form Builder 3.0.0
+# HANDOFF: MD Codeworks - Form Builder 3.1.0
 
 Last updated: 2026-12-21. Status: **feature-complete, tested locally, ready for WordPress.org submission**
 (WordPress.org username confirmed). Git remote: `github.com/merckdelmoro/mdcodeworks-form-builder` (public).
+
+## 0a. Session 2026-12-21: MD Form block (version 3.1.0)
+
+Added the `mdcwfb/form` block: inline form or popup button, live preview in the editor, transform from a
+Shortcode block. New files: `includes/class-block.php`, `src/block/{block.json,index.jsx,shortcode.js}`,
+`build/block/`. New read-only REST routes `mdcwfb/v1/forms` and `mdcwfb/v1/forms/{id}` for users with `edit_posts`.
+No database change and no new npm packages. See "Block" in docs/DEVELOPMENT.md.
+
+Verified on WordPress 7.2 with the zip installed: Plugin Check 2.2.0 clean in all four runs; form picker, preview,
+shortcode transform, save and reload without block errors; inline form and popup on the page; no plugin assets on
+a page without a form; REST refuses logged-out requests and does not return recipients or the reCAPTCHA secret.
+Not tested: WordPress 6.6, classic themes, the site editor. No block screenshot in `.wordpress-org/` yet.
+The zip has 47 files, about 305 KB.
 
 ## 0. Session 2026-12-21: directory review and documentation audit
 
@@ -184,7 +197,7 @@ Nothing requested is unfinished. The WordPress.org submission itself is the owne
 1. Optionally confirm the donate link (section 8).
 2. Optionally test with Elementor installed and with a real SMTP mailer.
 3. Submit `dist/md-codeworks-form-builder.zip` at https://wordpress.org/plugins/developers/add/.
-4. After approval: SVN `trunk/`, `tags/3.0.0`, `.wordpress-org/*` into `assets/` (commands in docs/WPORG-SUBMISSION.md).
+4. After approval: SVN `trunk/`, `tags/3.1.0`, `.wordpress-org/*` into `assets/` (commands in docs/WPORG-SUBMISSION.md).
 5. Optional: delete the Studio test site when no longer needed (it is throwaway).
 
 ## 11. Commands and environment

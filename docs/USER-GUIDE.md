@@ -84,7 +84,11 @@ Up to 50 rows are saved per entry; further rows are dropped.
 
 ## Show a form on a page
 
-- **Block editor / any editor**: paste the shortcode from the form's **Display this form** box:
+- **Block editor**: add the **MD Form** block and choose a published form. In the block settings pick
+  **Inline form** or **Button that opens a popup**, and set the title and button text. The form is previewed in
+  the editor; it cannot be filled in there. A Shortcode block that holds one `[mdcwfb_form]` shortcode can be
+  transformed into an MD Form block.
+- **Any other editor**: paste the shortcode from the form's **Display this form** box:
   - Inline: `[mdcwfb_form id="123"]`
   - Popup button: `[mdcwfb_form id="123" display="modal" button_text="Contact us"]`
 - Optional attributes: `title="..."` (override the heading), `show_title="no"` (inline forms only; a

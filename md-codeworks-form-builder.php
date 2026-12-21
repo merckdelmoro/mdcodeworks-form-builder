@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       MD Codeworks - Form Builder
  * Plugin URI:        https://github.com/merckdelmoro/mdcodeworks-form-builder
- * Description:       Visual multi-step form builder with date, time and calendar fields, conditional logic, repeaters, private file uploads, saved entries, a shortcode and Elementor widgets.
- * Version:           3.0.0
+ * Description:       Visual multi-step form builder with date, time and calendar fields, conditional logic, repeaters, private file uploads, saved entries, a block, a shortcode and Elementor widgets.
+ * Version:           3.1.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            merckdelmoro
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MDCWFB_VERSION', '3.0.0' );
+define( 'MDCWFB_VERSION', '3.1.0' );
 define( 'MDCWFB_DB_VERSION', '1.0.0' );
 define( 'MDCWFB_FILE', __FILE__ );
 define( 'MDCWFB_PATH', plugin_dir_path( __FILE__ ) );

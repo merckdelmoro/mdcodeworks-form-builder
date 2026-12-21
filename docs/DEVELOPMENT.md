@@ -18,10 +18,12 @@ for the WordPress.org submission see [WPORG-SUBMISSION.md](WPORG-SUBMISSION.md).
 | Post meta | `_mdcwfb_config` (JSON-like array, see below) |
 | Table | `{$wpdb->prefix}mdcwfb_entries` |
 | Shortcode | `[mdcwfb_form]` (legacy alias `[merck_form]` only after a legacy import, and only if no other plugin registered it) |
+| Block | `mdcwfb/form` ("MD Form"), rendered by PHP |
+| REST routes | `GET mdcwfb/v1/forms`, `GET mdcwfb/v1/forms/{id}` (need `edit_posts`; published forms and public config only) |
 | AJAX action | `mdcwfb_submit` (logged in and out), nonce action `mdcwfb_submit` |
 | admin-post actions | `mdcwfb_download`, `mdcwfb_export_entries`, `mdcwfb_update_entry`, `mdcwfb_delete_entry` |
 | Script handles | `mdcwfb-frontend`, `mdcwfb-admin`, `mdcwfb-admin-ui` |
-| JS globals | `MDCWFB` (front end), `MDCWFBAdmin` (builder) |
+| JS globals | `MDCWFB` (front end), `MDCWFBAdmin` (builder and block editor) |
 | CSS | classes `mdcwfb-*`, custom properties `--mdcwfb-*` |
 | Upload folder | `wp-content/uploads/mdcwfb-private/` |
 
@@ -36,6 +38,7 @@ includes/
   class-fields.php             Field type registry, sanitizing, date/time rules, validation, display
   class-cpt.php                Post type, builder and "Display this form" meta boxes, config save/sanitize
   class-shortcode.php          [mdcwfb_form] renderer (outputs public config only)
+  class-block.php              MD Form block (renders through Shortcode::render()) and its REST routes
   class-submission.php         AJAX handler: nonce, honeypot, reCAPTCHA, validation, uploads, entry, email
   class-uploads.php            Private upload folder, upload handling, protected download
   class-entries.php            Entries list/view/edit/delete, CSV export, unread badge
@@ -48,6 +51,7 @@ assets/js/admin-ui.js          Plain JS: copy shortcode, confirm delete, select-
 src/
   shared/rules.js              JS mirror of the PHP date/time/visibility/validation rules
   frontend/                    React form: index.jsx (mount), form.jsx, fields.jsx, icons.jsx, style.scss
+  block/                       MD Form block editor: block.json, index.jsx, shortcode.js (shortcode to block)
   admin/                       React builder: index.jsx, field-editor.jsx, model.js, style.scss
 build/                         Compiled output of src/ (committed and shipped, not minified)
 languages/                     Translation files (index.php placeholder)
@@ -138,6 +142,14 @@ appears if the table is still missing. Entries of a form are deleted when the fo
 | `mdcwfb_after_submission` | action | `$entry_id`, `$form_id`, `$values` |
 | `mdcwfb_entries_capability` | filter | `$capability` (default `manage_options`) |
 
+## Block
+
+`Block::render()` maps the block attributes (`formId`, `display`, `title`, `showTitle`, `buttonText`) to
+`Shortcode::render()`, so block, shortcode and Elementor output stay the same. The editor preview reuses `FormView`
+in preview mode inside `<Disabled>`. The front-end style is declared as `editorStyle`, not `style`: with `style`,
+classic themes on older WordPress versions would load it on every page. The visitors' script and style are
+enqueued by the shortcode only where a form is printed.
+
 ## Styling
 
 The front end is themed with custom properties on `.mdcwfb-root`: `--mdcwfb-accent`, `--mdcwfb-surface`,
@@ -164,9 +176,9 @@ npm run plugin-zip   # builds, checks the version numbers, writes dist/md-codewo
 npm run assets       # .wordpress-org/ icon, banner, screenshots (needs the test site, see below)
 ```
 
-`webpack.config.js` extends `@wordpress/scripts` with two entries (`admin/index`, `frontend/index`) and
+`webpack.config.js` extends `@wordpress/scripts` with three entries (`admin/index`, `block/index`, `frontend/index`) and
 `optimization.minimize: false`. `build/*.asset.php` lists the script dependencies (`wp-element`,
-`wp-i18n`, `wp-components` for the builder). React comes from WordPress, not from the bundle.
+`wp-i18n`, `wp-components` for the builder, and the block editor packages for the block). React comes from WordPress, not from the bundle.
 
 `tools/plugin-zip.mjs` uses an include list (main file, uninstall.php, readme.txt, LICENSE.txt, includes,
 assets, build, languages, src, tools/plugin-zip.mjs, package.json, package-lock.json, webpack.config.js).

@@ -1,7 +1,8 @@
 /**
- * Build: @wordpress/scripts' webpack setup with the plugin's two entries.
+ * Build: @wordpress/scripts' webpack setup with the plugin's three entries.
  *
  *   build/admin/     the form builder (MD Forms › Edit Form) and the admin screens' styles
+ *   build/block/     the "MD Form" block in the block editor (block.json is copied from src/block/)
  *   build/frontend/  the public form, loaded only on pages that show a form
  *
  * React and the WordPress packages (element, i18n, components) are not bundled: they come from
@@ -17,6 +18,7 @@ module.exports = {
 	...defaultConfig,
 	entry: {
 		'admin/index': path.resolve( __dirname, 'src/admin/index.jsx' ),
+		'block/index': path.resolve( __dirname, 'src/block/index.jsx' ),
 		'frontend/index': path.resolve( __dirname, 'src/frontend/index.jsx' ),
 	},
 	output: {

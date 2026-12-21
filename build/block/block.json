@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mdcwfb/form",
+  "title": "MD Form",
+  "category": "widgets",
+  "icon": "feedback",
+  "description": "Show a form made with MD Codeworks - Form Builder, inline or in a popup.",
+  "keywords": [
+    "form",
+    "contact",
+    "booking",
+    "popup"
+  ],
+  "textdomain": "md-codeworks-form-builder",
+  "attributes": {
+    "formId": {
+      "type": "integer",
+      "default": 0
+    },
+    "display": {
+      "type": "string",
+      "enum": [
+        "inline",
+        "modal"
+      ],
+      "default": "inline"
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "buttonText": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false,
+    "spacing": {
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "mdcwfb-frontend"
+}

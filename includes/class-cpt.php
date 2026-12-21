@@ -93,6 +93,7 @@ class CPT {
 			echo '<p>' . esc_html__( 'Publish the form to get its shortcode.', 'md-codeworks-form-builder' ) . '</p>';
 			return;
 		}
+		echo '<p class="description">' . esc_html__( 'In the block editor, add the "MD Form" block. Anywhere else, use a shortcode.', 'md-codeworks-form-builder' ) . '</p>';
 		echo '<p>' . esc_html__( 'Inline form:', 'md-codeworks-form-builder' ) . '</p>';
 		echo '<input type="text" class="mdcwfb-shortcode-input widefat" readonly value="' . esc_attr( Shortcode::example( $post->ID, 'inline' ) ) . '">';
 		echo '<p>' . esc_html__( 'Button that opens a popup:', 'md-codeworks-form-builder' ) . '</p>';
@@ -276,7 +277,7 @@ class CPT {
 	}
 
 	/**
-	 * Published forms as ID => title, for the Elementor widgets.
+	 * Published forms as ID => title, for the block and the Elementor widgets.
 	 *
 	 * @return array<int|string, string>
 	 */

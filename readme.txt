@@ -5,7 +5,7 @@ Tags: form builder, contact form, booking form, calendar, elementor
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Build multi-step forms with date, time and calendar fields, conditional logic, r
 
 == Description ==
 
-MD Codeworks - Form Builder is a visual form builder for contact, quote, booking and application forms. Build the form in a clean drag-and-drop builder, preview it, and place it anywhere with a shortcode or an Elementor widget. Every entry is saved in WordPress and can be emailed to you.
+MD Codeworks - Form Builder is a visual form builder for contact, quote, booking and application forms. Build the form in a clean drag-and-drop builder, preview it, and place it anywhere with a block, a shortcode or an Elementor widget. Every entry is saved in WordPress and can be emailed to you.
 
 = Fields =
 
@@ -41,6 +41,7 @@ MD Codeworks - Form Builder is a visual form builder for contact, quote, booking
 
 = Display =
 
+* **Block**: the *MD Form* block shows a form inline or as a button that opens a popup, with a preview in the block editor.
 * **Shortcode**: `[mdcwfb_form id="123"]` for an inline form, or `[mdcwfb_form id="123" display="modal" button_text="Book now"]` for a button that opens the form in a popup.
 * **Elementor**: the *MD Form* and *MD Form Popup* widgets, with colour, corner radius and padding controls (when Elementor is active).
 * The form follows your theme's font. Colours can be changed with CSS custom properties (see FAQ).
@@ -74,13 +75,17 @@ The service is provided by Google: [Terms of Service](https://policies.google.co
 2. Activate it. The plugin creates its entries table on activation.
 3. Go to **MD Forms › Add New Form**, add fields from the palette, and set the email under the **Settings** tab.
 4. Click **Publish**.
-5. Copy the shortcode from the "Display this form" box into a page, or use the Elementor widgets.
+5. Add the **MD Form** block to a page and choose the form. In other editors, use the shortcode from the "Display this form" box, or the Elementor widgets.
 
 == Frequently Asked Questions ==
 
 = Do I need Elementor? =
 
-No. The shortcode works with any theme and editor, including the block editor (use a Shortcode block). The Elementor widgets appear only when Elementor is active.
+No. Use the **MD Form** block in the block editor, or the shortcode in any theme and editor. The Elementor widgets appear only when Elementor is active.
+
+= Can I turn an existing shortcode into a block? =
+
+Yes. Select the Shortcode block that holds one `[mdcwfb_form]` shortcode and transform it to **MD Form**.
 
 = How do I make a booking form? =
 
@@ -149,8 +154,9 @@ Nothing is deleted unless you turn on "Delete all forms, entries and uploaded fi
 The JavaScript and CSS in `build/` are compiled (not minified) from the sources that ship with the plugin in the `src/` folder:
 
 * `src/admin/` builds `build/admin/`: the form builder and the styles of the plugin's admin screens.
+* `src/block/` builds `build/block/`: the MD Form block in the block editor.
 * `src/frontend/` builds `build/frontend/`: the form shown on the site.
-* `src/shared/` holds the field rules used by both.
+* `src/shared/` holds the field rules used by all of them.
 
 `assets/js/admin-ui.js` is plain JavaScript and is not compiled.
 
@@ -165,6 +171,9 @@ MD Codeworks - Form Builder is free. If it saves you time, you can [buy me a cof
 
 == Changelog ==
 
+= 3.1.0 =
+* New: the MD Form block, inline or as a popup button, with a preview in the block editor. Shortcode blocks can be transformed into it.
+
 = 3.0.0 =
 * New name: MD Codeworks - Form Builder (slug and text domain `md-codeworks-form-builder`).
 * New: Date, Time and Calendar fields with date limits, weekends, blocked dates and time slots.
@@ -176,6 +185,9 @@ MD Codeworks - Form Builder is free. If it saves you time, you can [buy me a cof
 * Forms and entries from the previous name are imported automatically (forms are converted, entries are copied). reCAPTCHA keys saved on a form are moved to MD Forms › Settings.
 
 == Upgrade Notice ==
+
+= 3.1.0 =
+Adds the MD Form block for the block editor.
 
 = 3.0.0 =
 New name, Date, Time and Calendar fields, and a redesigned builder and form. Forms and entries are imported automatically.

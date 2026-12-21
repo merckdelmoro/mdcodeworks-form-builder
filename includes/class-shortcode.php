@@ -1,6 +1,6 @@
 <?php
 /**
- * The [mdcwfb_form] shortcode. The Elementor widgets render through it too.
+ * The [mdcwfb_form] shortcode. The block and the Elementor widgets render through it too.
  *
  * @package MDCodeworks_Form_Builder
  */

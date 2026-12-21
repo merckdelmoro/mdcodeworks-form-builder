@@ -18,6 +18,7 @@ require_once MDCWFB_PATH . 'includes/class-uploads.php';
 require_once MDCWFB_PATH . 'includes/class-entries.php';
 require_once MDCWFB_PATH . 'includes/class-submission.php';
 require_once MDCWFB_PATH . 'includes/class-shortcode.php';
+require_once MDCWFB_PATH . 'includes/class-block.php';
 require_once MDCWFB_PATH . 'includes/class-settings.php';
 require_once MDCWFB_PATH . 'includes/class-admin.php';
 
@@ -55,6 +56,7 @@ final class Plugin {
 		Entries::init();
 		Submission::init();
 		Shortcode::init();
+		Block::init();
 		Settings::init();
 		Admin::init();
 
